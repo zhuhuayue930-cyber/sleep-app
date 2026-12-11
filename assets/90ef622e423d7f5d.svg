@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CenterMoon">
+<path id="Vector" d="M22.4 5.6C13.6 6 6.8 13.2 6.8 22.2C6.8 31.4 14.2 38.8 23.4 38.8C29 38.8 34 35.8 37 31.4C33 33 28.2 32.4 24.2 29.4C18.2 25 17 16.4 21.4 10.4C22.6 8.8 24 7.4 25.6 6.32C24.56 5.84 23.48 5.6 22.4 5.6Z" fill="url(#paint0_linear_0_933)"/>
+<path id="Vector_2" d="M30.4 9.2L31.68 12.08L34.56 13.36L31.68 14.64L30.4 17.52L29.12 14.64L26.24 13.36L29.12 12.08L30.4 9.2Z" fill="#FFE8A3"/>
+<path id="Vector_3" d="M36.8 17.6L37.72 19.68L39.8 20.6L37.72 21.52L36.8 23.6L35.88 21.52L33.8 20.6L35.88 19.68L36.8 17.6Z" fill="#FFE8A3"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_933" x1="8.8" y1="5.6" x2="32" y2="36.8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF2A8"/>
+<stop offset="0.52" stop-color="#FFC792"/>
+<stop offset="1" stop-color="#F69BBA"/>
+</linearGradient>
+</defs>
+</svg>

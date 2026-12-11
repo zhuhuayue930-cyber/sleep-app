@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ArtworkVector" clip-path="url(#clip0_0_1193)">
+<path id="Vector" d="M168 0H0V168H168V0Z" fill="url(#paint0_linear_0_1193)"/>
+<path id="Vector_2" d="M136 48C143.732 48 150 41.732 150 34C150 26.268 143.732 20 136 20C128.268 20 122 26.268 122 34C122 41.732 128.268 48 136 48Z" fill="#E8EEFF" fill-opacity="0.22"/>
+<path id="Vector_3" d="M136 24C131 24 127 28 127 33C127 38 131 42 136 42C139 42 141 40.5 142 38.5C138 39 134 36.5 134 32.5C134 29 136 26 139 24.8C138 24.3 137 24 136 24Z" fill="#F2F6FF" fill-opacity="0.85"/>
+<path id="Vector_4" d="M0 98L48 48L92 92L134 52L168 88V168H0V98Z" fill="#5B61B8"/>
+<path id="Vector_5" d="M48 48L66 70L54 68L48 76L38 66L48 48Z" fill="#D5DCFF" fill-opacity="0.65"/>
+<path id="Vector_6" d="M134 52L150 72L138 70L132 78L122 68L134 52Z" fill="#D5DCFF" fill-opacity="0.6"/>
+<path id="Vector_7" d="M0 122C36 108 74 128 112 114C138 104 156 112 168 118V168H0V122Z" fill="#C2C8F8" fill-opacity="0.52"/>
+<path id="Vector_8" d="M0 138C46 124 88 144 136 130C152 126 162 130 168 134V168H0V138Z" fill="#464A99" fill-opacity="0.72"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1193" x1="84" y1="0" x2="84" y2="168" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8B96E8"/>
+<stop offset="0.48" stop-color="#6B72C9"/>
+<stop offset="1" stop-color="#3C408A"/>
+</linearGradient>
+<clipPath id="clip0_0_1193">
+<rect width="168" height="168" fill="white"/>
+</clipPath>
+</defs>
+</svg>

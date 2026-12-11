@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="68" viewBox="0 0 320 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TrendChart">
+<path id="Vector" d="M0 8H320" stroke="white" stroke-opacity="0.1"/>
+<path id="Vector_2" d="M0 26H320" stroke="white" stroke-opacity="0.1"/>
+<path id="Vector_3" d="M0 44H320" stroke="white" stroke-opacity="0.1"/>
+<path id="Vector_4" d="M0 62H320" stroke="white" stroke-opacity="0.1"/>
+<path id="Vector_5" d="M8 48L60 44L112 47L164 37L216 39L268 20L314 34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#D9A7FF"/>
+<path id="Vector_6" d="M8 51.5C9.933 51.5 11.5 49.933 11.5 48C11.5 46.067 9.933 44.5 8 44.5C6.067 44.5 4.5 46.067 4.5 48C4.5 49.933 6.067 51.5 8 51.5Z" fill="white"/>
+<path id="Vector_7" d="M60 47.5C61.933 47.5 63.5 45.933 63.5 44C63.5 42.067 61.933 40.5 60 40.5C58.067 40.5 56.5 42.067 56.5 44C56.5 45.933 58.067 47.5 60 47.5Z" fill="white"/>
+<path id="Vector_8" d="M112 50.5C113.933 50.5 115.5 48.933 115.5 47C115.5 45.067 113.933 43.5 112 43.5C110.067 43.5 108.5 45.067 108.5 47C108.5 48.933 110.067 50.5 112 50.5Z" fill="white"/>
+<path id="Vector_9" d="M164 40.5C165.933 40.5 167.5 38.933 167.5 37C167.5 35.067 165.933 33.5 164 33.5C162.067 33.5 160.5 35.067 160.5 37C160.5 38.933 162.067 40.5 164 40.5Z" fill="white"/>
+<path id="Vector_10" d="M216 42.5C217.933 42.5 219.5 40.933 219.5 39C219.5 37.067 217.933 35.5 216 35.5C214.067 35.5 212.5 37.067 212.5 39C212.5 40.933 214.067 42.5 216 42.5Z" fill="white"/>
+<path id="Vector_11" d="M268 23.5C269.933 23.5 271.5 21.933 271.5 20C271.5 18.067 269.933 16.5 268 16.5C266.067 16.5 264.5 18.067 264.5 20C264.5 21.933 266.067 23.5 268 23.5Z" fill="white"/>
+<path id="Vector_12" d="M314 37.5C315.933 37.5 317.5 35.933 317.5 34C317.5 32.067 315.933 30.5 314 30.5C312.067 30.5 310.5 32.067 310.5 34C310.5 35.933 312.067 37.5 314 37.5Z" fill="white"/>
+</g>
+</svg>

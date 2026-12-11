@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="318" height="318" viewBox="0 0 318 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-10" y="-10" width="338" height="338"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_0_947_clip_path);height:100%;width:100%"></div></foreignObject><g id="OrbitRing" data-figma-bg-blur-radius="10">
+<circle cx="159" cy="159" r="159" fill="url(#paint0_linear_0_947)"/>
+<circle cx="159" cy="159" r="158.4" stroke-width="1.2" stroke="url(#paint1_linear_0_947)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_947_clip_path" transform="translate(10 10)"><circle cx="159" cy="159" r="158.4"/>
+</clipPath><linearGradient id="paint0_linear_0_947" x1="0" y1="0" x2="219.683" y2="243.341" gradientUnits="userSpaceOnUse">
+<stop stop-color="#464C88" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#1D214A" stop-opacity="0.28"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_947" x1="0" y1="0" x2="219.683" y2="243.341" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D6DCFF" stop-opacity="0.36"/>
+<stop offset="0.5" stop-color="#90A0FA" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#E0B6FF" stop-opacity="0.32"/>
+</linearGradient>
+</defs>
+</svg>

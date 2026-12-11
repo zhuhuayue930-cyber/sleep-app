@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ArtworkVector" clip-path="url(#clip0_0_1223)">
+<path id="Vector" d="M168 0H0V168H168V0Z" fill="url(#paint0_radial_0_1223)"/>
+<path id="Vector_2" d="M84 18C94 52 118 76 118 106C118 126 103 142 84 142C65 142 50 126 50 106C50 76 74 52 84 18Z" fill="#FFB84D" fill-opacity="0.75"/>
+<path id="Vector_3" d="M84 36C92 64 106 82 106 106C106 122 96 134 84 134C72 134 62 122 62 106C62 82 76 64 84 36Z" fill="#FFF2B2"/>
+<path id="Vector_4" d="M22 152L84 128L146 152L138 164L84 142L30 164L22 152Z" fill="#3B1508"/>
+<path id="Vector_5" d="M0 148C34 138 60 148 84 152C112 156 138 144 168 148V168H0V148Z" fill="#2A0E05"/>
+<path id="Vector_6" d="M52 56.2C53.215 56.2 54.2 55.215 54.2 54C54.2 52.785 53.215 51.8 52 51.8C50.785 51.8 49.8 52.785 49.8 54C49.8 55.215 50.785 56.2 52 56.2Z" fill="#FFE6A3" fill-opacity="0.8"/>
+<path id="Vector_7" d="M118 50C119.105 50 120 49.1046 120 48C120 46.8954 119.105 46 118 46C116.895 46 116 46.8954 116 48C116 49.1046 116.895 50 118 50Z" fill="#FFE6A3" fill-opacity="0.75"/>
+<path id="Vector_8" d="M128 79.6C128.884 79.6 129.6 78.8837 129.6 78C129.6 77.1163 128.884 76.4 128 76.4C127.116 76.4 126.4 77.1163 126.4 78C126.4 78.8837 127.116 79.6 128 79.6Z" fill="#FFD28A" fill-opacity="0.7"/>
+<path id="Vector_9" d="M42 85.8C42.9941 85.8 43.8 84.9941 43.8 84C43.8 83.0059 42.9941 82.2 42 82.2C41.0059 82.2 40.2 83.0059 40.2 84C40.2 84.9941 41.0059 85.8 42 85.8Z" fill="#FFD28A" fill-opacity="0.65"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_1223" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(84 96) rotate(90) scale(110 104)">
+<stop stop-color="#FFF5C2"/>
+<stop offset="0.32" stop-color="#FF9B3D"/>
+<stop offset="0.72" stop-color="#B84B18"/>
+<stop offset="1" stop-color="#4A1A0B"/>
+</radialGradient>
+<clipPath id="clip0_0_1223">
+<rect width="168" height="168" fill="white"/>
+</clipPath>
+</defs>
+</svg>

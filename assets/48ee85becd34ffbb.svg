@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="108" height="108" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="MoonStars">
+<path id="Vector" d="M54.9818 13.7455C33.3818 14.7273 16.6909 32.4 16.6909 54.4909C16.6909 77.0727 34.8545 95.2364 57.4364 95.2364C71.1818 95.2364 83.4545 87.8727 90.8182 77.0727C81 81 69.2182 79.5273 59.4 72.1636C44.6727 61.3636 41.7273 40.2545 52.5273 25.5273C55.4727 21.6 58.9091 18.1636 62.8364 15.5127C60.2836 14.3345 57.6327 13.7455 54.9818 13.7455Z" fill="url(#paint0_linear_0_909)"/>
+<path id="Vector_2" d="M74.6182 22.5818L77.76 29.6509L84.8291 32.7927L77.76 35.9345L74.6182 43.0036L71.4764 35.9345L64.4073 32.7927L71.4764 29.6509L74.6182 22.5818Z" fill="#FFE8A3"/>
+<path id="Vector_3" d="M90.3273 43.2L92.5855 48.3055L97.6909 50.5636L92.5855 52.8218L90.3273 57.9273L88.0691 52.8218L82.9636 50.5636L88.0691 48.3055L90.3273 43.2Z" fill="#FFE8A3"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_909" x1="21.6" y1="13.7455" x2="78.5454" y2="90.3273" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF2A8"/>
+<stop offset="0.52" stop-color="#FFC792"/>
+<stop offset="1" stop-color="#F69BBA"/>
+</linearGradient>
+</defs>
+</svg>

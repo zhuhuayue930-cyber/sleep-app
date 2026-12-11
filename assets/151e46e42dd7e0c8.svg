@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="VinylSheen" cx="128" cy="128" r="128" fill="url(#paint0_linear_0_1198)"/>
+<defs>
+<linearGradient id="paint0_linear_0_1198" x1="0" y1="0" x2="182.857" y2="182.857" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.14"/>
+<stop offset="0.45" stop-color="white" stop-opacity="0"/>
+<stop offset="0.55" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="#C7C2FF" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+</svg>

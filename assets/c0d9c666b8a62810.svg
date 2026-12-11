@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="176" viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SleepTrendLine">
+<path id="Vector" d="M48 85L90 58.4L132 123L174 92.6L216 115.4L258 45.1L300 56.5V142H48V85Z" fill="url(#paint0_linear_0_1624)"/>
+<path id="Vector_2" d="M300 56.5V58.0268M300 142V140.473M300 61.0804V64.1339M300 67.1875V70.2411M300 73.2946V76.3482M300 79.4018V82.4554M300 85.5089V88.5625M300 91.6161V94.6696M300 97.7232V100.777M300 103.83V106.884M300 109.937V112.991M300 116.045V119.098M300 122.152V125.205M300 128.259V131.312M300 134.366V137.42" stroke-width="1.2" stroke="#D9A7FF" stroke-opacity="0.45"/>
+<path id="Vector_3" d="M48 85L90 58.4L132 123L174 92.6L216 115.4L258 45.1L300 56.5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_1624)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1624" x1="174" y1="28" x2="174" y2="142" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9A7FF" stop-opacity="0.3"/>
+<stop offset="0.7" stop-color="#82D9ED" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#82D9ED" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1624" x1="48" y1="88" x2="300" y2="88" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9A7FF"/>
+<stop offset="0.55" stop-color="#B1B8FF"/>
+<stop offset="1" stop-color="#82D9ED"/>
+</linearGradient>
+</defs>
+</svg>

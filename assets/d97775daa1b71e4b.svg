@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="224" height="224" viewBox="0 0 224 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TimerRing" clip-path="url(#clip0_0_1234)">
+<path id="Vector" d="M210 112C210 166.124 166.124 210 112 210C57.8761 210 14 166.124 14 112C14 57.8761 57.8761 14 112 14C166.124 14 210 57.8761 210 112Z" stroke-width="15" stroke="#5A6098" stroke-opacity="0.36"/>
+<g id="Vector_2" filter="url(#filter0_d_0_1234)">
+<path d="M112 14C129.398 13.9898 146.486 18.6116 161.507 27.3905C176.528 36.1694 188.941 48.789 197.471 63.9528C206.001 79.1166 210.34 96.2779 210.043 113.674C209.746 131.069 204.823 148.073 195.78 162.936C186.737 177.8 173.9 189.988 158.588 198.249C143.276 206.51 126.041 210.545 108.653 209.941C91.2653 209.336 74.3518 204.114 59.6502 194.81C44.9486 185.506 32.989 172.456 25 157" stroke-width="15" stroke-linecap="round" stroke="url(#paint0_linear_0_1234)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1234" x="3.49844" y="-7.50002" width="228.059" height="239" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.611765 0 0 0 0 0.552941 0 0 0 0 1 0 0 0 0.36 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1234"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1234" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_1234" x1="25" y1="14" x2="160.974" y2="156.209" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90A0FA" stop-opacity="0.94"/>
+<stop offset="0.46" stop-color="#D6DCFF" stop-opacity="0.98"/>
+<stop offset="1" stop-color="#E0B6FF" stop-opacity="0.94"/>
+</linearGradient>
+<clipPath id="clip0_0_1234">
+<rect width="224" height="224" fill="white"/>
+</clipPath>
+</defs>
+</svg>

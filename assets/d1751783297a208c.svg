@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ArtworkVector" clip-path="url(#clip0_0_1243)">
+<path id="Vector" d="M168 0H0V168H168V0Z" fill="url(#paint0_linear_0_1243)"/>
+<path id="Vector_2" d="M168 0H0V168H168V0Z" fill="url(#paint1_radial_0_1243)"/>
+<path id="Vector_3" d="M78 0H112L146 168H96L78 0Z" fill="#FFF7C8" fill-opacity="0.16"/>
+<path id="Vector_4" d="M52 0H74L56 168H20L52 0Z" fill="#FFF7C8" fill-opacity="0.12"/>
+<path id="Vector_5" d="M62 168C68 144 82 134 92 126C100 134 114 146 124 168H62Z" fill="#A9C482" fill-opacity="0.5"/>
+<path id="Vector_6" d="M25 0H16V168H25V0Z" fill="#1F3320"/>
+<path id="Vector_7" d="M50 10H44V168H50V10Z" fill="#2A442A" fill-opacity="0.85"/>
+<path id="Vector_8" d="M125 0H118V168H125V0Z" fill="#233A24"/>
+<path id="Vector_9" d="M153 0H142V168H153V0Z" fill="#192B1B"/>
+<path id="Vector_10" d="M0 32L46 18L0 52V32Z" fill="#1C301E" fill-opacity="0.85"/>
+<path id="Vector_11" d="M0 64L52 48L0 86V64Z" fill="#203722" fill-opacity="0.8"/>
+<path id="Vector_12" d="M168 24L114 14L168 48V24Z" fill="#1A2E1C" fill-opacity="0.85"/>
+<path id="Vector_13" d="M168 58L118 46L168 82V58Z" fill="#203622" fill-opacity="0.82"/>
+<path id="Vector_14" d="M168 94L122 86L168 118V94Z" fill="#1B2E1D" fill-opacity="0.85"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1243" x1="84" y1="0" x2="84" y2="168" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3E6139"/>
+<stop offset="0.45" stop-color="#84A86B"/>
+<stop offset="0.82" stop-color="#4B6F46"/>
+<stop offset="1" stop-color="#223624"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_1243" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 46) rotate(90) scale(76)">
+<stop stop-color="#FFF5B8" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#C9DC88" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#3E6139" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_1243">
+<rect width="168" height="168" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,37 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ArtworkVector" clip-path="url(#clip0_0_1122)">
+<path id="Vector" d="M168 0H0V168H168V0Z" fill="url(#paint0_linear_0_1122)"/>
+<path id="Vector_2" d="M168 0H0V168H168V0Z" fill="url(#paint1_radial_0_1122)"/>
+<path id="Vector_3" d="M0 124L42 96L74 114L118 88L168 118V168H0V124Z" fill="#2A438A" fill-opacity="0.55"/>
+<path id="Vector_4" d="M56 168L92 114L130 132L152 112L168 134V168H56Z" fill="#1F326C" fill-opacity="0.82"/>
+<path id="Vector_5" d="M26 168V66L44 102H36L52 132H40L58 168H26Z" fill="#12214A"/>
+<path id="Vector_6" d="M28 168V66L10 102H18L2 132H14L0 168H28Z" fill="#152754"/>
+<g id="Group">
+<path id="Vector_7" d="M36 12L28 42" stroke-width="2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.5"/>
+<path id="Vector_8" d="M62 8L50 48" stroke-width="2.2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.6"/>
+<path id="Vector_9" d="M94 14L82 54" stroke-width="2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.55"/>
+<path id="Vector_10" d="M124 6L110 52" stroke-width="2.4" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.65"/>
+<path id="Vector_11" d="M150 16L138 56" stroke-width="2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.5"/>
+<path id="Vector_12" d="M46 62L36 96" stroke-width="1.8" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.45"/>
+<path id="Vector_13" d="M84 68L72 108" stroke-width="2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.55"/>
+<path id="Vector_14" d="M116 64L104 102" stroke-width="2.2" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.55"/>
+<path id="Vector_15" d="M148 74L136 112" stroke-width="1.8" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.45"/>
+<path id="Vector_16" d="M102 112L94 138" stroke-width="1.8" stroke-linecap="round" stroke="#C6E4FF" stroke-opacity="0.5"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1122" x1="84" y1="0" x2="84" y2="168" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3152A8"/>
+<stop offset="0.55" stop-color="#5B86E5"/>
+<stop offset="1" stop-color="#87B8FF"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_1122" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(86 156) rotate(90) scale(52 68)">
+<stop stop-color="#E4F7FF" stop-opacity="0.95"/>
+<stop offset="0.5" stop-color="#76B6FF" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#3152A8" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_1122">
+<rect width="168" height="168" fill="white"/>
+</clipPath>
+</defs>
+</svg>
