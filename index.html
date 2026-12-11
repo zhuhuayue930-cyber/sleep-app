@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小睡眠 · 交互原型（完整 18 页 + 图表填充动画 + 冥想呼吸动效）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-stage">
+    <!-- ==================== Mobile Prototype Frame (390 × 852) ==================== -->
+    <div class="phone-shell">
+      <div class="phone-viewport" id="phoneViewport">
+        <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+        <!-- ==================== 01 启动页 - 小睡眠 ==================== -->
+        <section class="screen active" id="screen-01" data-screen="01" aria-label="01 启动页">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <div class="s01-logo">
+            <img src="./assets/939e7becc3de0aa0.svg" alt="小睡眠 Logo" class="abs-img" />
+          </div>
+          <h1 class="s01-title">小睡眠</h1>
+          <p class="s01-sub">让睡眠回归简单</p>
+          <div class="moon-lake-art" style="top: 330px; height: 396px;">
+            <img src="./assets/a590915e308f2b68.svg" alt="" />
+          </div>
+          <button class="primary-btn" data-go="02">开始体验</button>
+        </section>
+
+        <!-- ==================== 02 欢迎使用 ==================== -->
+        <section class="screen" id="screen-02" data-screen="02" aria-label="02 欢迎使用">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">欢迎使用</h2>
+            <button class="nav-right-text" data-go="04">跳过</button>
+          </header>
+
+          <div class="s02-cards">
+            <div class="glass-card s02-card" data-go="08">
+              <div class="s02-text-col">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;">
+                  <img src="./assets/1f8b6dc2a13367fc.svg" alt="" style="width: 20px; height: 20px;" />
+                </div>
+                <p style="font-size: 20px; font-weight: 700; color: #fff;">星空声</p>
+                <p style="font-size: 12.5px; color: #9a98b8;">放松身心，轻松入睡</p>
+              </div>
+              <div class="s02-thumb">
+                <img src="./assets/f675604895076faa.png" alt="星空声" style="position: absolute; left: -149px; top: -100px; width: 344px; height: 344px; object-fit: cover;" />
+              </div>
+            </div>
+
+            <div class="glass-card s02-card" data-go="13">
+              <div class="s02-text-col">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;">
+                  <img src="./assets/8d9f3722df6121e8.svg" alt="" style="width: 20px; height: 20px;" />
+                </div>
+                <p style="font-size: 20px; font-weight: 700; color: #fff;">雨声</p>
+                <p style="font-size: 12.5px; color: #9a98b8;">记录睡眠，了解状态</p>
+              </div>
+              <div class="s02-thumb">
+                <img src="./assets/2adb8d89c7aa8361.png" alt="雨声" style="position: absolute; left: -23px; top: -79px; width: 232px; height: 232px; object-fit: cover;" />
+              </div>
+            </div>
+
+            <div class="glass-card s02-card" data-go="15">
+              <div class="s02-text-col">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;">
+                  <img src="./assets/257b3f8d1c5a8a58.svg" alt="" style="width: 20px; height: 20px;" />
+                </div>
+                <p style="font-size: 20px; font-weight: 700; color: #fff;">丛林声</p>
+                <p style="font-size: 12.5px; color: #9a98b8;">规律作息，改善睡眠</p>
+              </div>
+              <div class="s02-thumb">
+                <img src="./assets/932397821b258809.png" alt="丛林声" style="position: absolute; left: -4px; top: -50px; width: 211px; height: 211px; object-fit: cover;" />
+              </div>
+            </div>
+          </div>
+
+          <img src="./assets/44d784803cf7fe14.svg" alt="" class="s02-dots" />
+          <button class="primary-btn" data-go="03">下一步</button>
+        </section>
+
+        <!-- ==================== 03 睡眠需求选择 ==================== -->
+        <section class="screen" id="screen-03" data-screen="03" aria-label="03 睡眠需求选择">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">你的睡眠需求是？</h2>
+          </header>
+          <p class="s03-sub">可多选</p>
+
+          <div class="s03-grid">
+            <button class="need-card selected" data-need="入睡困难">
+              <div class="icon-badge need-badge"><img src="./assets/333f86a736e4ba0d.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">入睡困难</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+            <button class="need-card" data-need="夜间易醒">
+              <div class="icon-badge need-badge"><img src="./assets/8fbef04eb02efe63.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">夜间易醒</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+            <button class="need-card" data-need="压力焦虑">
+              <div class="icon-badge need-badge"><img src="./assets/e1aec8088001953a.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">压力焦虑</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+            <button class="need-card" data-need="作息不规律">
+              <div class="icon-badge need-badge"><img src="./assets/aa482fcdb2e9e136.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">作息不规律</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+            <button class="need-card" data-need="睡眠质量">
+              <div class="icon-badge need-badge"><img src="./assets/6129825e12275818.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">睡眠质量</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+            <button class="need-card selected" data-need="放松减压">
+              <div class="icon-badge need-badge"><img src="./assets/138b38c0bb13fdb3.svg" alt="" style="width: 24px; height: 24px;" /></div>
+              <span class="need-label">放松减压</span>
+              <img src="./assets/07416438330d5b3c.svg" alt="" class="need-check" />
+            </button>
+          </div>
+
+          <button class="primary-btn" id="btnConfirmNeeds">确定</button>
+        </section>
+
+        <!-- ==================== 04 首页 ==================== -->
+        <section class="screen" id="screen-04" data-screen="04" aria-label="04 首页">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">小睡眠</h2>
+          </header>
+
+          <div class="search-bar" id="searchBar04" data-go="06" style="cursor: pointer;">
+            <img src="./assets/2c29d7c54aabb606.svg" alt="" style="width: 20px; height: 20px;" />
+            <span style="flex: 1; font-size: 14px; color: #a6a4c2;">搜索声音、冥想、故事或功能</span>
+            <img src="./assets/fdc389611d2952ac.svg" alt="" style="width: 16px; height: 16px; opacity: 0.7;" />
+          </div>
+
+          <h2 class="s04-greet">晚上好</h2>
+          <p class="s04-sub">放松身心，准备一场好睡眠</p>
+
+          <div class="moon-lake-art" style="top: 266px; height: 354px;">
+            <img src="./assets/a590915e308f2b68.svg" alt="" />
+          </div>
+
+          <button class="start-sleep-cta" data-go="05" aria-label="开始睡眠">
+            <img src="./assets/48ee85becd34ffbb.svg" alt="" style="position: absolute; left: 56.5px; top: 28.5px; width: 108px; height: 108px;" />
+            <span style="position: absolute; left: 50%; top: 150.5px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: #fff; white-space: nowrap;">开始睡眠</span>
+          </button>
+
+          <div class="glass-row sleep-plan-row" style="top: 644px;" data-go="13">
+            <img src="./assets/c12d8ac1bda8782f.svg" alt="" style="width: 24px; height: 24px;" />
+            <span style="flex: 1; font-size: 16px; font-weight: 700; color: #fff;">睡眠计划</span>
+            <span class="js-plan-time" style="font-size: 16px; font-weight: 500; color: #e2e0f2;">23:00 / 07:30</span>
+            <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+          </div>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item active" data-go="04"><div class="tab-pill"><img src="./assets/ecfb361845124e58.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item" data-go="08"><div class="tab-pill"><img src="./assets/435c73b1e9076bac.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item" data-go="16"><div class="tab-pill"><img src="./assets/1caec2f52f55b9f8.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item" data-go="18"><div class="tab-pill"><img src="./assets/4dab8f48524ae72c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== 05 睡眠方案 ==================== -->
+        <section class="screen" id="screen-05" data-screen="05" aria-label="05 睡眠方案">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">睡眠方案</h2>
+          </header>
+          <p style="position: absolute; left: 50%; top: 112px; transform: translateX(-50%); font-size: 15px; color: #a6a4c2;">个性化睡前体验</p>
+
+          <div class="orbital-diagram">
+            <img src="./assets/ae5ad21019063b79.svg" alt="" style="position: absolute; left: 3px; top: 3px; width: 318px; height: 318px; pointer-events: none;" />
+            <button class="orbit-center" data-go="14">
+              <img src="./assets/90ef622e423d7f5d.svg" alt="" style="position: absolute; left: 29.5px; top: 12.5px; width: 44px; height: 44px;" />
+              <span style="position: absolute; left: 50%; top: 64.5px; transform: translateX(-50%); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap;">开始睡眠</span>
+            </button>
+
+            <button class="orbit-node" style="left: 120px; top: 8px;" data-go="10">
+              <img src="./assets/c56f718af636d5b0.svg" alt="" />
+              <span class="orbit-title">助眠声音</span>
+              <span class="orbit-sub" id="orbitSoundLabel">深夜雨声</span>
+            </button>
+            <button class="orbit-node" style="left: 227px; top: 85px;" data-go="11">
+              <img src="./assets/66062518de04cc22.svg" alt="" />
+              <span class="orbit-title">定时关闭</span>
+              <span class="orbit-sub" id="orbitTimerLabel">30 分钟</span>
+            </button>
+            <button class="orbit-node" style="left: 186px; top: 211px;" data-go="15">
+              <img src="./assets/0d9b9fce1856a953.svg" alt="" />
+              <span class="orbit-title">智能闹钟</span>
+              <span class="orbit-sub" id="orbitAlarmLabel">07:30</span>
+            </button>
+            <button class="orbit-node" style="left: 54px; top: 211px;" data-go="13">
+              <img src="./assets/e3505e91b084a524.svg" alt="" />
+              <span class="orbit-title">睡眠监测</span>
+              <span class="orbit-sub">已开启</span>
+            </button>
+            <button class="orbit-node" style="left: 13px; top: 85px;" data-go="12">
+              <img src="./assets/dc36db5d6e4cc76c.svg" alt="" />
+              <span class="orbit-title">冥想呼吸</span>
+              <span class="orbit-sub">10 分钟</span>
+            </button>
+          </div>
+
+          <button class="primary-btn" style="top: 576px;" id="btnSavePlan">保存方案</button>
+
+          <div class="glass-row sleep-plan-row" style="top: 650px;" data-go="13">
+            <img src="./assets/c12d8ac1bda8782f.svg" alt="" style="width: 24px; height: 24px;" />
+            <span style="flex: 1; font-size: 16px; font-weight: 700; color: #fff;">睡眠计划</span>
+            <span class="js-plan-time" style="font-size: 16px; font-weight: 500; color: #e2e0f2;">23:00 / 07:30</span>
+            <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+          </div>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item active" data-go="04"><div class="tab-pill"><img src="./assets/ecfb361845124e58.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item" data-go="08"><div class="tab-pill"><img src="./assets/435c73b1e9076bac.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item" data-go="16"><div class="tab-pill"><img src="./assets/1caec2f52f55b9f8.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item" data-go="18"><div class="tab-pill"><img src="./assets/4dab8f48524ae72c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== 06 搜索 ==================== -->
+        <section class="screen" id="screen-06" data-screen="06" aria-label="06 搜索">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">搜索</h2>
+          </header>
+
+          <form class="search-bar" id="searchForm06">
+            <button type="submit" class="search-submit-btn" aria-label="搜索"><img src="./assets/2c29d7c54aabb606.svg" alt="" style="width: 20px; height: 20px;" /></button>
+            <input type="text" id="searchInput06" value="雨声" placeholder="搜索声音、冥想、故事或功能" />
+            <button type="button" class="search-clear-btn" id="clearSearch06" aria-label="清除"><img src="./assets/fdc389611d2952ac.svg" alt="" style="width: 16px; height: 16px;" /></button>
+          </form>
+
+          <h3 class="s06-section-title" style="top: 180px;">搜索历史</h3>
+          <div style="position: absolute; left: 19px; top: 214px; display: flex; gap: 10px;">
+            <button class="pill-btn js-search-chip" data-query="雨声" style="width: 78px; height: 34px; border-radius: 10px; color: #b5b3cf;">雨声</button>
+            <button class="pill-btn js-search-chip" data-query="森林" style="width: 78px; height: 34px; border-radius: 10px; color: #b5b3cf;">森林</button>
+            <button class="pill-btn js-search-chip" data-query="助眠" style="width: 78px; height: 34px; border-radius: 10px; color: #b5b3cf;">助眠</button>
+          </div>
+
+          <h3 class="s06-section-title" style="top: 278px;">热门搜索</h3>
+          <div style="position: absolute; left: 19px; top: 316px; display: flex; gap: 8px; width: 352px;">
+            <div class="hot-card" style="width: 82px;" data-play-track="风声">
+              <img class="glass-card-ambient" src="./assets/3e2a0719313b1dd6.png" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="hot-photo-frame">
+                <img src="./assets/3e2a0719313b1dd6.png" alt="风声" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+            </div>
+            <div class="hot-card" style="width: 82px;" data-play-track="森林小雨">
+              <img class="glass-card-ambient" src="./assets/1c9048b9640e9c6e.png" alt="" aria-hidden="true" style="transform: scale(1.12) scaleX(-1);" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="hot-photo-frame">
+                <img src="./assets/1c9048b9640e9c6e.png" alt="森林" style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);" />
+              </div>
+            </div>
+            <div class="hot-card" style="width: 82px;" data-play-track="海浪">
+              <img class="glass-card-ambient" src="./assets/86a8d131947ef1b3.png" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="hot-photo-frame">
+                <img src="./assets/86a8d131947ef1b3.png" alt="海浪" style="position: absolute; left: -73px; top: -4px; width: 313px; height: 176px; object-fit: cover;" />
+              </div>
+            </div>
+            <div class="hot-card" style="width: 82px;" data-play-track="深夜雨声">
+              <img class="glass-card-ambient" src="./assets/d576f55590edc756.png" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="hot-photo-frame">
+                <img src="./assets/d576f55590edc756.png" alt="雨声" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+            </div>
+          </div>
+
+          <h3 class="s06-section-title" style="top: 434px;">功能直达</h3>
+          <div style="position: absolute; left: 19px; top: 472px; width: 352px; display: flex; flex-direction: column; gap: 14px;">
+            <div class="glass-row" style="height: 62px; border-radius: 16px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;" data-go="15">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/329623a1640aa039.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <span style="flex: 1; font-size: 16px; font-weight: 500; color: #fff;">智能闹钟</span>
+              <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+            </div>
+            <div class="glass-row" style="height: 62px; border-radius: 16px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;" data-go="13">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/8d9f3722df6121e8.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <span style="flex: 1; font-size: 16px; font-weight: 500; color: #fff;">睡眠监测</span>
+              <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+            </div>
+            <div class="glass-row" style="height: 62px; border-radius: 16px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;" data-go="16">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/0b1a5a5e680e7631.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <span style="flex: 1; font-size: 16px; font-weight: 500; color: #fff;">睡眠报告</span>
+              <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 07 搜索结果 ==================== -->
+        <section class="screen" id="screen-07" data-screen="07" aria-label="07 搜索结果">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">搜索结果</h2>
+          </header>
+
+          <form class="search-bar" id="searchForm07">
+            <img src="./assets/2c29d7c54aabb606.svg" alt="" style="width: 20px; height: 20px;" />
+            <input type="text" id="searchInput07" value="雨声" placeholder="搜索声音、冥想、故事或功能" />
+            <button type="button" class="search-clear-btn" id="clearSearch07" aria-label="清除"><img src="./assets/fdc389611d2952ac.svg" alt="" style="width: 16px; height: 16px;" /></button>
+          </form>
+
+          <div style="position: absolute; left: 19px; top: 170px; display: flex; gap: 8px;" id="filterTabs07">
+            <button class="pill-btn active" data-filter="全部" style="width: 64px; height: 34px;">全部</button>
+            <button class="pill-btn" data-filter="声音" style="width: 64px; height: 34px;">声音</button>
+            <button class="pill-btn" data-filter="冥想" style="width: 64px; height: 34px;">冥想</button>
+            <button class="pill-btn" data-filter="故事" style="width: 64px; height: 34px;">故事</button>
+            <button class="pill-btn" data-filter="功能" style="width: 64px; height: 34px;">功能</button>
+          </div>
+
+          <div id="resultList07" style="position: absolute; left: 19px; top: 224px; width: 352px; display: flex; flex-direction: column; gap: 16px;">
+            <div class="glass-card result-card" data-category="声音" data-play-track="深夜雨声">
+              <div style="position: relative; width: 82px; height: 82px; border-radius: 14px; overflow: hidden; flex-shrink: 0;">
+                <img src="./assets/d576f55590edc756.png" alt="深夜雨声" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                <p style="font-size: 17px; font-weight: 700; color: #fff;">深夜雨声</p>
+                <p style="font-size: 12.5px; color: #9d9bb8;">助眠  ·  30分钟</p>
+              </div>
+              <button class="result-play-btn" data-play-track="深夜雨声" aria-label="播放"><img src="./assets/400ec40e9886f91e.svg" alt="" style="width: 16px; height: 16px;" /></button>
+              <button class="heart-btn js-heart" data-liked="true" aria-label="收藏"><img src="./assets/b1dc6d1e7b2854f2.svg" alt="" style="width: 22px; height: 22px;" /></button>
+            </div>
+
+            <div class="glass-card result-card" data-category="声音" data-play-track="屋檐雨声">
+              <div style="position: relative; width: 82px; height: 82px; border-radius: 14px; overflow: hidden; flex-shrink: 0;">
+                <img src="./assets/d576f55590edc756.png" alt="屋檐雨声" style="width: 100%; height: 100%; object-fit: cover; object-position: 70% center;" />
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                <p style="font-size: 17px; font-weight: 700; color: #fff;">屋檐雨声</p>
+                <p style="font-size: 12.5px; color: #9d9bb8;">自然  ·  60分钟</p>
+              </div>
+              <button class="result-play-btn" data-play-track="屋檐雨声" aria-label="播放"><img src="./assets/400ec40e9886f91e.svg" alt="" style="width: 16px; height: 16px;" /></button>
+              <button class="heart-btn js-heart" data-liked="true" aria-label="收藏"><img src="./assets/b1dc6d1e7b2854f2.svg" alt="" style="width: 22px; height: 22px;" /></button>
+            </div>
+
+            <div class="glass-card result-card" data-category="冥想" data-play-track="森林小雨">
+              <div style="position: relative; width: 82px; height: 82px; border-radius: 14px; overflow: hidden; flex-shrink: 0;">
+                <img src="./assets/1c9048b9640e9c6e.png" alt="森林小雨" style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);" />
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                <p style="font-size: 17px; font-weight: 700; color: #fff;">森林小雨</p>
+                <p style="font-size: 12.5px; color: #9d9bb8;">放松  ·  45分钟</p>
+              </div>
+              <button class="result-play-btn" data-play-track="森林小雨" aria-label="播放"><img src="./assets/400ec40e9886f91e.svg" alt="" style="width: 16px; height: 16px;" /></button>
+              <button class="heart-btn js-heart" data-liked="true" aria-label="收藏"><img src="./assets/b1dc6d1e7b2854f2.svg" alt="" style="width: 22px; height: 22px;" /></button>
+            </div>
+
+            <div class="glass-card result-card" data-category="故事" data-play-track="雨中湖畔">
+              <div style="position: relative; width: 82px; height: 82px; border-radius: 14px; overflow: hidden; flex-shrink: 0;">
+                <img src="./assets/86a8d131947ef1b3.png" alt="雨中湖畔" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                <p style="font-size: 17px; font-weight: 700; color: #fff;">雨中湖畔</p>
+                <p style="font-size: 12.5px; color: #9d9bb8;">助眠  ·  30分钟</p>
+              </div>
+              <button class="result-play-btn" data-play-track="雨中湖畔" aria-label="播放"><img src="./assets/400ec40e9886f91e.svg" alt="" style="width: 16px; height: 16px;" /></button>
+              <button class="heart-btn js-heart" data-liked="false" aria-label="收藏">
+                <img src="./assets/21693a0a7950981b.svg" alt="" style="width: 22px; height: 22px;" />
+                <span style="font-size: 10.5px; font-weight: 700; color: #ebd788;">VIP</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 08 助眠分类 ==================== -->
+        <section class="screen" id="screen-08" data-screen="08" aria-label="08 助眠分类">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">助眠分类</h2>
+            <button class="nav-right-btn" data-go="06" aria-label="搜索"><img src="./assets/979911859c485f37.svg" alt="" /></button>
+          </header>
+
+          <div style="position: absolute; left: 20px; top: 104px; display: flex; gap: 10px;" id="catTabs08">
+            <button class="pill-btn active" data-cat="全部" style="width: 80px; height: 34px;">全部</button>
+            <button class="pill-btn" data-cat="自然" style="width: 80px; height: 34px;">自然</button>
+            <button class="pill-btn" data-cat="居家" style="width: 80px; height: 34px;">居家</button>
+            <button class="pill-btn" data-cat="冥想" style="width: 80px; height: 34px;">冥想</button>
+          </div>
+
+          <div class="cat-grid" id="catGrid08">
+            <div class="cat-card" data-cat-group="自然" data-play-track="深夜雨声">
+              <img class="glass-card-ambient" src="./assets/d576f55590edc756.png" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/d576f55590edc756.png" alt="雨声" style="position: absolute; left: 0; top: 2.17%; width: 176.48%; height: 97.43%; max-width: none;" />
+              </div>
+              <div class="cat-label-bar"><span>雨声</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+            <div class="cat-card" data-cat-group="自然" data-play-track="森林小雨">
+              <img class="glass-card-ambient" src="./assets/d1751783297a208c.svg" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/1c9048b9640e9c6e.png" alt="森林" style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);" />
+              </div>
+              <div class="cat-label-bar"><span>森林</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+            <div class="cat-card" data-cat-group="自然" data-play-track="雨中湖畔">
+              <img class="glass-card-ambient" src="./assets/bad48a95fd62164a.svg" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/86a8d131947ef1b3.png" alt="海浪" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div class="cat-label-bar"><span>海浪</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+            <div class="cat-card" data-cat-group="居家" data-go="09">
+              <img class="glass-card-ambient" src="./assets/8e29b09a6ba3dc61.svg" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/1c5bb6f74ab71ab3.png" alt="篝火" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div class="cat-label-bar"><span>篝火</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+            <div class="cat-card" data-cat-group="冥想" data-go="12">
+              <img class="glass-card-ambient" src="./assets/f72d106dae98ab08.svg" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/3e2a0719313b1dd6.png" alt="夜晚" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div class="cat-label-bar"><span>夜晚</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+            <div class="cat-card" data-cat-group="居家" data-play-track="风声">
+              <img class="glass-card-ambient" src="./assets/607f43944af96de5.svg" alt="" aria-hidden="true" />
+              <div class="glass-card-bezel" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img src="./assets/d82d07f14a395876.png" alt="风声" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div class="cat-label-bar"><span>风声</span><img src="./assets/0caee357b8aae346.svg" alt="" style="width: 14px; height: 14px;" /></div>
+            </div>
+          </div>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item" data-go="04"><div class="tab-pill"><img src="./assets/6cd2d3a80e486523.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item active" data-go="08"><div class="tab-pill"><img src="./assets/363641cb8f89fbc0.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item" data-go="16"><div class="tab-pill"><img src="./assets/1caec2f52f55b9f8.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item" data-go="18"><div class="tab-pill"><img src="./assets/4dab8f48524ae72c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== 09 声音组合 ==================== -->
+        <section class="screen" id="screen-09" data-screen="09" aria-label="09 声音组合">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">声音组合</h2>
+            <button class="nav-right-btn js-nav-heart" id="navHeart09" data-liked="false" aria-pressed="false" aria-label="收藏声音组合"><img src="./assets/a91905d9af1a9164.svg" alt="" /></button>
+          </header>
+
+          <div class="circular-cover spinning" id="mixerCover" style="left: 67px; top: 114px;">
+            <img src="./assets/243cbd7c754a150b.png" alt="声音组合封面" class="cover-spin" style="width: 116%; height: 118%; margin-left: -8%; margin-top: -8%; object-fit: cover;" />
+            <img src="./assets/151e46e42dd7e0c8.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;" />
+          </div>
+
+          <div class="mixer-row" style="top: 414px;" data-mixer="rain" data-target="70">
+            <div class="icon-badge" style="position: absolute; left: 0; top: 5px; width: 44px; height: 44px; border-radius: 22px;">
+              <img src="./assets/c59131d8f989aea4.svg" alt="" style="width: 22px; height: 22px;" />
+            </div>
+            <span style="position: absolute; left: 58px; top: 4px; font-size: 14px; font-weight: 500; color: #fff;">雨声</span>
+            <span class="mixer-pct" style="position: absolute; right: 0; top: 4px; font-size: 14px; color: #d2d0e8; font-variant-numeric: tabular-nums;">70%</span>
+            <div class="mixer-track-wrap">
+              <div class="mixer-track-bg">
+                <div class="mixer-track-active" style="width: 70%; background: linear-gradient(90deg, rgba(134, 212, 244, 0.88), rgba(176, 198, 255, 0.92) 55%, rgba(214, 220, 255, 0.94));"></div>
+                <div class="mixer-thumb" style="left: 70%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mixer-row" style="top: 492px;" data-mixer="forest" data-target="50">
+            <div class="icon-badge" style="position: absolute; left: 0; top: 5px; width: 44px; height: 44px; border-radius: 22px;">
+              <img src="./assets/5a9a064853effc13.svg" alt="" style="width: 22px; height: 22px;" />
+            </div>
+            <span style="position: absolute; left: 58px; top: 4px; font-size: 14px; font-weight: 500; color: #fff;">森林</span>
+            <span class="mixer-pct" style="position: absolute; right: 0; top: 4px; font-size: 14px; color: #d2d0e8; font-variant-numeric: tabular-nums;">50%</span>
+            <div class="mixer-track-wrap">
+              <div class="mixer-track-bg">
+                <div class="mixer-track-active" style="width: 50%; background: linear-gradient(90deg, rgba(150, 228, 196, 0.88), rgba(152, 200, 248, 0.92) 55%, rgba(214, 220, 255, 0.94));"></div>
+                <div class="mixer-thumb" style="left: 50%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mixer-row" style="top: 570px;" data-mixer="waves" data-target="30">
+            <div class="icon-badge" style="position: absolute; left: 0; top: 5px; width: 44px; height: 44px; border-radius: 22px;">
+              <img src="./assets/b5fd504c88639dcf.svg" alt="" style="width: 22px; height: 22px;" />
+            </div>
+            <span style="position: absolute; left: 58px; top: 4px; font-size: 14px; font-weight: 500; color: #fff;">海浪</span>
+            <span class="mixer-pct" style="position: absolute; right: 0; top: 4px; font-size: 14px; color: #d2d0e8; font-variant-numeric: tabular-nums;">30%</span>
+            <div class="mixer-track-wrap">
+              <div class="mixer-track-bg">
+                <div class="mixer-track-active" style="width: 30%; background: linear-gradient(90deg, rgba(144, 160, 250, 0.88), rgba(214, 220, 255, 0.92) 50%, rgba(224, 182, 255, 0.92));"></div>
+                <div class="mixer-thumb" style="left: 30%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="secondary-glass-btn" style="top: 656px;" id="btnAddSound">
+            <img src="./assets/c205439867020732.svg" alt="" style="width: 18px; height: 18px;" />
+            <span>添加声音</span>
+          </button>
+
+          <div class="playback-controls">
+            <button class="ctrl-skip-btn" id="mixerPresetPrev" aria-label="上一组合"><img src="./assets/413233008dee99c3.svg" alt="" /></button>
+            <button class="ctrl-play-circle" id="mixerPlayToggle" aria-label="播放/暂停"><img src="./assets/4d632d0c929653bd.svg" alt="" /></button>
+            <button class="ctrl-skip-btn" id="mixerPresetNext" aria-label="下一组合"><img src="./assets/7b7f6a9543366868.svg" alt="" /></button>
+          </div>
+        </section>
+
+        <!-- ==================== 10 深夜雨声 - 播放页 ==================== -->
+        <section class="screen" id="screen-10" data-screen="10" aria-label="10 深夜雨声">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title" id="playerNavTitle">深夜雨声</h2>
+            <button class="nav-right-btn js-nav-heart" id="navHeart10" data-liked="false" aria-pressed="false" aria-label="收藏声音"><img src="./assets/a91905d9af1a9164.svg" alt="" /></button>
+          </header>
+
+          <div class="circular-cover spinning" id="playerCoverWrap" style="left: 67px; top: 118px;">
+            <img id="playerCoverImg" src="./assets/3d43670ca0fa7fcf.png" alt="深夜雨声" class="cover-spin" style="width: 112%; height: 112%; margin-left: -6%; margin-top: -6%; object-fit: cover;" />
+          </div>
+
+          <button class="sound-mix-pill-btn" id="btnGoSoundMix" data-go="09" aria-label="切换到声音组合">
+            <img src="./assets/6c057041cf075086.svg" alt="" style="width: 13px; height: 13px; flex-shrink: 0;" />
+            <span>声音组合</span>
+            <img src="./assets/000353493c9bd286.svg" alt="" style="width: 11px; height: 11px; flex-shrink: 0;" />
+          </button>
+
+          <h2 id="playerTrackTitle" style="position: absolute; left: 50%; top: 432px; transform: translateX(-50%); font-size: 26px; font-weight: 700; color: #fff; white-space: nowrap;">深夜雨声</h2>
+          <p id="playerTrackMeta" style="position: absolute; left: 50%; top: 474px; transform: translateX(-50%); font-size: 14px; color: #9d9bb8; white-space: nowrap;">助眠  ·  30:00</p>
+          <p id="playerTimerDisplay" style="position: absolute; left: 50%; top: 530px; transform: translateX(-50%); font-size: 46px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;" data-go="11" title="点击设置定时关闭">24:36</p>
+
+          <div class="audio-waveform" id="audioWaveform10"></div>
+
+          <div class="playback-controls">
+            <button class="ctrl-skip-btn" id="playerPrev" aria-label="上一首"><img src="./assets/413233008dee99c3.svg" alt="" /></button>
+            <button class="ctrl-play-circle" id="playerPlayToggle" aria-label="播放/暂停"><img src="./assets/4d632d0c929653bd.svg" alt="" /></button>
+            <button class="ctrl-skip-btn" id="playerNext" aria-label="下一首"><img src="./assets/7b7f6a9543366868.svg" alt="" /></button>
+          </div>
+        </section>
+
+        <!-- ==================== 11 定时关闭 ==================== -->
+        <section class="screen" id="screen-11" data-screen="11" aria-label="11 定时关闭">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">定时关闭</h2>
+          </header>
+
+          <div class="timer-dial-wrap">
+            <svg width="224" height="224" viewBox="0 0 224 224" fill="none" style="display: block; overflow: visible;">
+              <defs>
+                <filter id="timerGlow" x="-16" y="-16" width="256" height="256" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.612 0 0 0 0 0.553 0 0 0 0 1 0 0 0 0.36 0" result="glow" />
+                  <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <linearGradient id="timerGrad" x1="25" y1="14" x2="161" y2="156" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#90A0FA" stop-opacity="0.94" />
+                  <stop offset="0.46" stop-color="#D6DCFF" stop-opacity="0.98" />
+                  <stop offset="1" stop-color="#E0B6FF" stop-opacity="0.94" />
+                </linearGradient>
+              </defs>
+              <circle cx="112" cy="112" r="98" stroke="#5A6098" stroke-opacity="0.36" stroke-width="15" />
+              <circle id="timerRingArc" cx="112" cy="112" r="98" stroke="url(#timerGrad)" stroke-width="15" stroke-linecap="round" transform="rotate(-90 112 112)" filter="url(#timerGlow)" />
+            </svg>
+            <span class="timer-number" id="timerDialValue">30</span>
+            <span class="timer-unit" id="timerDialUnit">分钟</span>
+          </div>
+
+          <div style="position: absolute; left: 19px; top: 420px; display: flex; gap: 8px;" id="timerPresets">
+            <button class="pill-btn" data-min="15" style="width: 64px; height: 38px; font-size: 14px;">15</button>
+            <button class="pill-btn active" data-min="30" style="width: 64px; height: 38px; font-size: 14px;">30</button>
+            <button class="pill-btn" data-min="45" style="width: 64px; height: 38px; font-size: 14px;">45</button>
+            <button class="pill-btn" data-min="60" style="width: 64px; height: 38px; font-size: 14px;">60</button>
+            <button class="pill-btn" data-min="90" style="width: 64px; height: 38px; font-size: 14px;">90</button>
+          </div>
+
+          <button class="secondary-glass-btn" style="top: 482px;" id="btnCustomTimer">自定义</button>
+
+          <div class="glass-row" style="position: absolute; left: 19px; top: 560px; width: 352px; height: 64px; border-radius: 18px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 14px;">
+            <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;"><img src="./assets/8d9f3722df6121e8.svg" alt="" style="width: 20px; height: 20px;" /></div>
+            <span style="flex: 1; font-size: 16px; font-weight: 500; color: #fff;">渐弱关闭</span>
+            <button class="toggle-switch on" id="toggleFadeOut" role="switch" aria-checked="true" aria-label="渐弱关闭"></button>
+          </div>
+
+          <button class="primary-btn" id="btnStartTimer">开始计时</button>
+        </section>
+
+        <!-- ==================== 12 冥想与呼吸 (BREATHING EFFECT!) ==================== -->
+        <section class="screen" id="screen-12" data-screen="12" aria-label="12 冥想与呼吸">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">冥想与呼吸</h2>
+          </header>
+
+          <div class="breathing-visualizer" id="breathingVisualizer">
+            <div class="breath-ambient-glow" id="breathAmbientGlow"></div>
+            <div class="breath-ripple" id="breathRipple1"></div>
+            <div class="breath-ripple" id="breathRipple2"></div>
+            <div class="breath-ripple" id="breathRipple3"></div>
+            <div class="breath-core-ring" id="breathCoreRing"></div>
+
+            <!-- Exact Figma BreathingPetals SVG with animatable petal & core groups -->
+            <svg class="breath-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="breathCoreFilter" x="45.4" y="51.4" width="149.2" height="149.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                  <feOffset dy="6" />
+                  <feGaussianBlur stdDeviation="10" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 0.564706 0 0 0 0 0.627451 0 0 0 0 0.980392 0 0 0 0.34 0" />
+                  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" />
+                </filter>
+                <linearGradient id="bp0" x1="44" y1="26" x2="149" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="#7A92E8" stop-opacity="0.34" /><stop offset="1" stop-color="#5668B8" stop-opacity="0.22" /></linearGradient>
+                <linearGradient id="bp0s" x1="44" y1="26" x2="149" y2="142" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0.36" /><stop offset="1" stop-color="#D6DCFF" stop-opacity="0.1" /></linearGradient>
+                <linearGradient id="bp1" x1="62" y1="38" x2="167" y2="154" gradientUnits="userSpaceOnUse"><stop stop-color="#8EA4F4" stop-opacity="0.32" /><stop offset="1" stop-color="#5C70C2" stop-opacity="0.2" /></linearGradient>
+                <linearGradient id="bp2" x1="56" y1="60" x2="161" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#98A4F6" stop-opacity="0.3" /><stop offset="1" stop-color="#6468BC" stop-opacity="0.19" /></linearGradient>
+                <linearGradient id="bp3" x1="32" y1="60" x2="137" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#A8A2F4" stop-opacity="0.32" /><stop offset="1" stop-color="#6B66BA" stop-opacity="0.2" /></linearGradient>
+                <linearGradient id="bp4" x1="26" y1="38" x2="131" y2="154" gradientUnits="userSpaceOnUse"><stop stop-color="#82B4EC" stop-opacity="0.34" /><stop offset="1" stop-color="#5070B2" stop-opacity="0.21" /></linearGradient>
+                <linearGradient id="bpCore" x1="66" y1="66" x2="141" y2="149" gradientUnits="userSpaceOnUse"><stop stop-color="#7C8EE6" stop-opacity="0.62" /><stop offset="0.5" stop-color="#4C5CA8" stop-opacity="0.64" /><stop offset="1" stop-color="#323C7C" stop-opacity="0.72" /></linearGradient>
+                <linearGradient id="bpCoreHi" x1="120" y1="66" x2="120" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0.26" /><stop offset="0.5" stop-color="white" stop-opacity="0" /></linearGradient>
+                <linearGradient id="bpCoreStroke" x1="66" y1="66" x2="141" y2="149" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0.58" /><stop offset="1" stop-color="#E0B6FF" stop-opacity="0.28" /></linearGradient>
+              </defs>
+              <g id="breathPetalGroup">
+                <circle class="breath-petal" data-petal="0" cx="120" cy="102" r="76" fill="url(#bp0)" stroke="url(#bp0s)" />
+                <circle class="breath-petal" data-petal="1" cx="138" cy="114" r="76" fill="url(#bp1)" stroke="url(#bp0s)" />
+                <circle class="breath-petal" data-petal="2" cx="132" cy="136" r="76" fill="url(#bp2)" stroke="url(#bp0s)" />
+                <circle class="breath-petal" data-petal="3" cx="108" cy="136" r="76" fill="url(#bp3)" stroke="url(#bp0s)" />
+                <circle class="breath-petal" data-petal="4" cx="102" cy="114" r="76" fill="url(#bp4)" stroke="url(#bp0s)" />
+              </g>
+              <g class="breath-core" id="breathCore" filter="url(#breathCoreFilter)">
+                <circle cx="120" cy="120" r="54" fill="url(#bpCore)" />
+                <circle cx="120" cy="120" r="54" fill="url(#bpCoreHi)" />
+                <circle cx="120" cy="120" r="54" stroke="url(#bpCoreStroke)" stroke-width="1.2" />
+              </g>
+            </svg>
+
+            <div class="breath-center-copy">
+              <span class="breath-phase-label" id="breathPhaseLabel">吸气</span>
+              <span class="breath-phase-timer" id="breathPhaseTimer">4.0s</span>
+            </div>
+          </div>
+
+          <h2 id="breathModeTitle" style="position: absolute; left: 50%; top: 438px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: #fff; white-space: nowrap;">4-7-8 呼吸法</h2>
+          <p id="breathModeDesc" style="position: absolute; left: 50%; top: 478px; transform: translateX(-50%); font-size: 14px; color: #9d9bb8; white-space: nowrap;">放松身心，缓解压力</p>
+
+          <div class="breath-phases-row" id="breathPhaseCards">
+            <button class="breath-phase-card active-phase" data-phase-index="0">
+              <img src="./assets/138b38c0bb13fdb3.svg" alt="" style="width: 24px; height: 24px;" />
+              <span style="font-size: 14px; font-weight: 500; color: #fff;">吸气</span>
+              <span class="phase-sec-text" style="font-size: 13px; color: #9d9bb8;">4秒</span>
+              <div class="breath-card-progress"></div>
+            </button>
+            <button class="breath-phase-card" data-phase-index="1">
+              <img src="./assets/138b38c0bb13fdb3.svg" alt="" style="width: 24px; height: 24px;" />
+              <span style="font-size: 14px; font-weight: 500; color: #fff;">停留</span>
+              <span class="phase-sec-text" style="font-size: 13px; color: #9d9bb8;">7秒</span>
+              <div class="breath-card-progress"></div>
+            </button>
+            <button class="breath-phase-card" data-phase-index="2">
+              <img src="./assets/138b38c0bb13fdb3.svg" alt="" style="width: 24px; height: 24px;" />
+              <span style="font-size: 14px; font-weight: 500; color: #fff;">呼气</span>
+              <span class="phase-sec-text" style="font-size: 13px; color: #9d9bb8;">8秒</span>
+              <div class="breath-card-progress"></div>
+            </button>
+          </div>
+
+          <div class="playback-controls">
+            <button class="ctrl-skip-btn" id="breathPrevMode" aria-label="上一呼吸法"><img src="./assets/413233008dee99c3.svg" alt="" /></button>
+            <button class="ctrl-play-circle" id="breathPlayToggle" aria-label="暂停/继续呼吸"><img src="./assets/4d632d0c929653bd.svg" alt="" /></button>
+            <button class="ctrl-skip-btn" id="breathNextMode" aria-label="下一呼吸法"><img src="./assets/7b7f6a9543366868.svg" alt="" /></button>
+          </div>
+        </section>
+
+        <!-- ==================== 13 睡眠监测设置 (INFOGRAPHICS!) ==================== -->
+        <section class="screen screen-13-bg" id="screen-13" data-screen="13" aria-label="13 睡眠监测设置">
+          <img src="./assets/331d63be25205fd5.svg" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 852px; pointer-events: none;" />
+          <img src="./assets/19c96cafdd128775.svg" alt="" style="position: absolute; left: 0; top: 646px; width: 390px; height: 206px; pointer-events: none;" />
+
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+
+          <header class="nav-header" style="height: 72px;">
+            <button class="s13-back-btn" data-back aria-label="返回">
+              <img src="./assets/6f1f81a74c2c3bc1.svg" alt="" style="width: 18px; height: 18px;" />
+            </button>
+            <div style="position: absolute; left: 50%; top: 6px; transform: translateX(-50%); text-align: center; white-space: nowrap;">
+              <h2 style="font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 0.5px;">睡眠监测设置</h2>
+              <p style="font-size: 12px; color: #a2a7c9; margin-top: 4px;">在睡眠中记录你的睡眠状态</p>
+            </div>
+          </header>
+
+          <!-- SleepDurationCard -->
+          <div class="s13-duration-card">
+            <div style="position: absolute; left: 19px; top: 33px; display: flex; flex-direction: column; gap: 8px;">
+              <p style="font-size: 13px; color: #b5b9d8;">本次睡眠时长</p>
+              <p id="s13DurationVal" style="font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.4px; font-variant-numeric: tabular-nums;">8小时30分</p>
+              <button id="s13SchedulePill" style="margin-top: 6px; border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; background: linear-gradient(180deg, rgba(70,75,126,0.54), rgba(41,45,86,0.66)); padding: 7px 11px 7px 12px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);">
+                <img src="./assets/b0231ae0080757d5.svg" alt="" style="width: 13px; height: 13px;" />
+                <span id="s13RangeText" style="font-family: var(--font-num); font-size: 12.5px; font-weight: 500; color: #f1f2ff;">23:00 - 07:30</span>
+                <img src="./assets/81bafe816b2ac850.svg" alt="" style="width: 11px; height: 11px;" />
+              </button>
+            </div>
+
+            <!-- CircularSleepDial with animated from-0 arc -->
+            <div style="position: absolute; left: 177px; top: 4px; width: 168px; height: 174px;">
+              <svg width="168" height="174" viewBox="0 0 168 174" fill="none" style="display: block; overflow: visible;">
+                <defs>
+                  <radialGradient id="s13d0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(84 88) scale(64.48)"><stop stop-color="#222750" stop-opacity="0.92" /><stop offset="0.72" stop-color="#171B3B" stop-opacity="0.94" /><stop offset="1" stop-color="#141734" stop-opacity="0.96" /></radialGradient>
+                  <radialGradient id="s13d1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(84 91.68) scale(40.48)"><stop stop-color="#7888F2" stop-opacity="0.28" /><stop offset="0.65" stop-color="#535DB5" stop-opacity="0.08" /><stop offset="1" stop-color="#181C3C" stop-opacity="0" /></radialGradient>
+                  <linearGradient id="s13dArc" x1="84" y1="24" x2="96" y2="152" gradientUnits="userSpaceOnUse"><stop stop-color="#7B85F6" /><stop offset="0.5" stop-color="#A693FA" /><stop offset="0.85" stop-color="#D7B2FF" /><stop offset="1" stop-color="#EDC9FF" /></linearGradient>
+                  <linearGradient id="s13dMoon" x1="68" y1="68" x2="98" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#C6D6FF" /><stop offset="0.55" stop-color="#92A8FA" /><stop offset="1" stop-color="#6F82E8" /></linearGradient>
+                  <linearGradient id="s13dCloud" x1="84" y1="90" x2="84" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#B0BCF5" stop-opacity="0.85" /><stop offset="0.55" stop-color="#6D77B8" stop-opacity="0.58" /><stop offset="1" stop-color="#353B6E" stop-opacity="0.1" /></linearGradient>
+                </defs>
+                <circle cx="84" cy="88" r="62" fill="url(#s13d0)" stroke="#62699E" stroke-opacity="0.38" />
+                <circle cx="84" cy="88" r="46" fill="url(#s13d1)" />
+                <!-- Sun top icon -->
+                <circle cx="84" cy="40" r="2.7" fill="white" />
+                <path d="M84 34.5V35.8M84 44.2V45.5M78.5 40H79.8M88.2 40H89.5" stroke="white" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M80.1 36.1L81 37M87 43L87.9 43.9M87.9 36.1L87 37M81 43L80.1 43.9" stroke="white" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M131 88H136M32 88H37M84 135V140" stroke="#A8AEE0" stroke-opacity="0.68" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Animated Sleep Arc (Halo + Core) -->
+                <path id="s13ArcHalo" d="M92 27.5C107.66 29.394 121.978 37.2809 131.948 49.5053C141.918 61.7298 146.764 77.3411 145.47 93.0624C144.177 108.784 136.843 123.393 125.008 133.822C113.174 144.252 97.7593 149.692 82 149" stroke="#B69CFF" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round" />
+                <path id="s13ArcCore" d="M92 27.5C107.66 29.394 121.978 37.2809 131.948 49.5053C141.918 61.7298 146.764 77.3411 145.47 93.0624C144.177 108.784 136.843 123.393 125.008 133.822C113.174 144.252 97.7593 149.692 82 149" stroke="url(#s13dArc)" stroke-width="11" stroke-linecap="round" />
+                <!-- Cute sleeping moon on cloud -->
+                <ellipse cx="84" cy="107" rx="34" ry="2.2" fill="#8D98DE" opacity="0.26" />
+                <circle cx="62" cy="76" r="1.2" fill="#DCE4FF" opacity="0.7" />
+                <circle cx="108" cy="72" r="1" fill="#DCE4FF" opacity="0.55" />
+                <path d="M85 68C74 69 67 78 68 89C69 99 78 106 89 105C96 104 102 100 105 94C98 96 90 94 86 88C82 82 82 74 85 68Z" fill="url(#s13dMoon)" />
+                <path d="M73.5 89.5C74.6 91 76.6 91 77.7 89.5M81.2 92C82.3 93.4 84.3 93.4 85.4 92" stroke="#364285" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M78 94.5C79 95.6 80.5 95.6 81.4 94.6" stroke="#455196" stroke-width="1.1" stroke-linecap="round" />
+                <circle cx="72.5" cy="92.2" r="1.7" fill="#F2A9C0" opacity="0.45" />
+                <circle cx="86.2" cy="94.5" r="1.7" fill="#F2A9C0" opacity="0.45" />
+                <path d="M56 106C56 101.5 60 98.5 64.5 99.5C66.5 95.5 72 94.5 76 97.5C79.5 93.5 87 93.5 91 97.5C95 95.5 101 97 103 101C107.5 100.5 111.5 103 111.5 106.5H56V106Z" fill="url(#s13dCloud)" />
+              </svg>
+              <div style="position: absolute; left: 49px; top: 4px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; background: linear-gradient(180deg, rgba(108,110,168,0.94), rgba(76,79,133,0.94)); padding: 5px 10px; display: flex; align-items: center; gap: 5px; box-shadow: 0 3px 8px rgba(11,13,36,0.42);">
+                <img src="./assets/3fc5e5034066dd32.svg" alt="" style="width: 13px; height: 12px;" />
+                <span id="s13BedPill" style="font-family: var(--font-num); font-size: 11px; font-weight: 500; color: #fff;">23:00</span>
+              </div>
+              <div style="position: absolute; left: 39px; top: 144px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; background: linear-gradient(180deg, rgba(119,116,181,0.94), rgba(85,86,146,0.94)); padding: 5px 10px; display: flex; align-items: center; gap: 5px; box-shadow: 0 3px 8px rgba(11,13,36,0.42);">
+                <img src="./assets/fb3d4ece615bce29.svg" alt="" style="width: 12px; height: 12px;" />
+                <span id="s13WakePill" style="font-family: var(--font-num); font-size: 11px; font-weight: 500; color: #fff;">07:30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SleepStructureCard (Hypnogram Ribbon with 0 -> 100% fill) -->
+          <div class="s13-structure-card">
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <img src="./assets/9f41de1525d507ca.svg" alt="" style="width: 18px; height: 18px;" />
+              <span style="font-size: 14px; font-weight: 500; color: #f2f3ff;">预计睡眠结构</span>
+              <img src="./assets/212652ac7068db22.svg" alt="" style="width: 14px; height: 14px; cursor: pointer;" title="点击重播睡眠结构动画" id="s13ReplayInfo" />
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+              <svg width="324" height="54" viewBox="0 0 324 54" fill="none" style="display: block; width: 100%; height: 54px;">
+                <defs>
+                  <clipPath id="s13RibbonClip"><rect id="s13RibbonClipRect" x="0" y="0" width="0" height="54" /></clipPath>
+                  <linearGradient id="sr0" x1="0" y1="4" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#B992F2" stop-opacity="0.34" /><stop offset="1" stop-color="#B992F2" stop-opacity="0" /></linearGradient>
+                  <linearGradient id="sr1" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#7FC3FA" stop-opacity="0.3" /><stop offset="1" stop-color="#7FC3FA" stop-opacity="0" /></linearGradient>
+                  <linearGradient id="sr2" x1="0" y1="26" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#5972F6" stop-opacity="0.36" /><stop offset="1" stop-color="#5972F6" stop-opacity="0" /></linearGradient>
+                  <linearGradient id="srRibbon" x1="0" y1="0" x2="324" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#BA92EE" /><stop offset="0.11" stop-color="#C9A2F5" /><stop offset="0.13" stop-color="#96B8F8" />
+                    <stop offset="0.34" stop-color="#80C3F9" /><stop offset="0.36" stop-color="#5B73F6" /><stop offset="0.44" stop-color="#617AF7" />
+                    <stop offset="0.46" stop-color="#89D0FA" /><stop offset="0.56" stop-color="#83C4FA" /><stop offset="0.58" stop-color="#CBA4F6" />
+                    <stop offset="0.71" stop-color="#B994F5" /><stop offset="0.73" stop-color="#79C1F9" /><stop offset="0.81" stop-color="#A1C5FA" />
+                    <stop offset="0.89" stop-color="#BD97F5" /><stop offset="1" stop-color="#C8A0F5" />
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#s13RibbonClip)">
+                  <path d="M38 10H0V54H38V10Z" fill="url(#sr0)" />
+                  <path d="M114 20H38V54H114V20Z" fill="url(#sr1)" />
+                  <path d="M145 34H114V54H145V34Z" fill="url(#sr2)" />
+                  <path d="M188 22H145V54H188V22Z" fill="url(#sr1)" />
+                  <path d="M234 10H188V54H234V10Z" fill="url(#sr0)" />
+                  <path d="M258 26H234V54H258V26Z" fill="url(#sr1)" />
+                  <path d="M285 18H258V54H285V18Z" fill="url(#sr1)" />
+                  <path d="M324 10H285V54H324V10Z" fill="url(#sr0)" />
+                  <path d="M0 3C0 1.66667 0.666667 1 2 1H34C36.6667 1 38 2.33333 38 5V10C38 12 39.3333 13 42 13H59C61 13 62 12.5 62 11.5C62 10.5 63 10 65 10H110C112.667 10 114 11.3333 114 14V23C114 25.6667 115.333 27 118 27H141C143.667 27 145 25.6667 145 23V17C145 14.3333 146.333 13 149 13H184C186.667 13 188 11.6667 188 9V6C188 3.33333 189.333 2 192 2H230C232.667 2 234 3.33333 234 6V16C234 18.6667 235.333 20 238 20H254C256.667 20 258 18.6667 258 16V13C258 10.3333 259.333 9 262 9H281C283.667 9 285 7.66667 285 5C285 2.33333 286.333 1 289 1H322C323.333 1 324 1.66667 324 3V13C324 14.3333 323.333 15 322 15H289C286.333 15 285 16 285 18C285 20.6667 283.667 22 281 22H262C259.333 22 258 23.3333 258 26V29C258 31.6667 256.667 33 254 33H238C235.333 33 234 31.6667 234 29V19C234 16.3333 232.667 15 230 15H192C189.333 15 188 16.3333 188 19V23C188 25.6667 186.667 27 184 27H149C146.333 27 145 28.3333 145 31V37C145 39.6667 143.667 41 141 41H118C115.333 41 114 39.6667 114 37V27C114 24.3333 112.667 23 110 23H65C63 23 62 23.5 62 24.5C62 25.5 61 26 59 26H42C39.3333 26 38 24.6667 38 22V18C38 15.3333 36.6667 14 34 14H2C0.666667 14 0 13.3333 0 12V3Z" fill="url(#srRibbon)" />
+                </g>
+              </svg>
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-num); font-size: 10.5px; color: #8c91b5;">
+                <span>23:00</span><span>01:00</span><span>03:00</span><span>05:00</span><span>07:30</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 11px; color: #c6c9e4;">
+              <span style="display: flex; align-items: center; gap: 5px;"><img src="./assets/df79413fc9c2bfcb.svg" alt="" style="width: 8px; height: 8px;" />入睡期</span>
+              <span style="display: flex; align-items: center; gap: 5px;"><img src="./assets/66bc8613dcfd6393.svg" alt="" style="width: 8px; height: 8px;" />浅睡眠</span>
+              <span style="display: flex; align-items: center; gap: 5px;"><img src="./assets/a19ce9330a0b57da.svg" alt="" style="width: 8px; height: 8px;" />深睡眠</span>
+              <span style="display: flex; align-items: center; gap: 5px;"><img src="./assets/ef94df059c46b6a4.svg" alt="" style="width: 8px; height: 8px;" />快速眼动(REM)</span>
+            </div>
+          </div>
+
+          <div class="s13-settings-list">
+            <div class="s13-setting-row">
+              <div class="icon-badge" style="width: 36px; height: 36px; border-radius: 10px;"><img src="./assets/c3944f5c624c2f71.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <div style="flex: 1;"><p style="font-size: 14px; font-weight: 500; color: #fff;">智能唤醒</p><p style="font-size: 11px; color: #8e93b8;">在浅睡阶段温和唤醒你</p></div>
+              <button class="toggle-switch on" role="switch" aria-checked="true" aria-label="智能唤醒"></button>
+            </div>
+            <div class="s13-setting-row">
+              <div class="icon-badge" style="width: 36px; height: 36px; border-radius: 10px;"><img src="./assets/1082c9cf76752d13.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <div style="flex: 1;"><p style="font-size: 14px; font-weight: 500; color: #fff;">助眠音乐</p><p style="font-size: 11px; color: #8e93b8;">入睡时自动播放</p></div>
+              <button class="toggle-switch on" role="switch" aria-checked="true" aria-label="助眠音乐"></button>
+            </div>
+            <div class="s13-setting-row">
+              <div class="icon-badge" style="width: 36px; height: 36px; border-radius: 10px;"><img src="./assets/fec33f74310ce65c.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <div style="flex: 1;"><p style="font-size: 14px; font-weight: 500; color: #fff;">睡眠录音</p><p style="font-size: 11px; color: #8e93b8;">记录夜间的声音（如鼾声、翻身等）</p></div>
+              <button class="toggle-switch" role="switch" aria-checked="false" aria-label="睡眠录音"></button>
+            </div>
+          </div>
+
+          <button class="primary-btn" style="left: 25px; top: 772px; width: 340px; font-size: 17.5px; color: #1b1e42;" data-go="14">
+            <img src="./assets/941bf3eb4571a411.svg" alt="" style="width: 16px; height: 16px;" />
+            <span>开始监测</span>
+          </button>
+        </section>
+
+        <!-- ==================== 14 睡眠监测中 ==================== -->
+        <section class="screen" id="screen-14" data-screen="14" aria-label="14 睡眠监测中">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">睡眠监测</h2>
+          </header>
+
+          <p id="s14Clock" style="position: absolute; left: 50%; top: 136px; transform: translateX(-50%); font-size: 54px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;">23:35</p>
+          <p style="position: absolute; left: 50%; top: 212px; transform: translateX(-50%); font-size: 15px; color: #a6a4c2; white-space: nowrap;">预计唤醒 07:30</p>
+
+          <div class="moon-lake-art" style="top: 282px; height: 344px;">
+            <img src="./assets/a590915e308f2b68.svg" alt="" />
+          </div>
+
+          <p style="position: absolute; left: 50%; top: 646px; transform: translateX(-50%); font-size: 15px; color: #a6a4c2; white-space: nowrap;">
+            <span class="monitoring-dot"></span>睡眠监测中…
+          </p>
+
+          <div style="position: absolute; left: 50%; top: 684px; transform: translateX(-50%); display: flex; gap: 28px;">
+            <button class="quick-action-btn" data-go="10" aria-label="助眠声音"><img src="./assets/4da7b99fe8c82faa.svg" alt="" style="width: 24px; height: 24px;" /></button>
+            <button class="quick-action-btn" data-go="15" aria-label="智能闹钟"><img src="./assets/88a00d1f569d3bda.svg" alt="" style="width: 24px; height: 24px;" /></button>
+            <button class="quick-action-btn" data-go="12" aria-label="冥想呼吸"><img src="./assets/333f86a736e4ba0d.svg" alt="" style="width: 24px; height: 24px;" /></button>
+          </div>
+
+          <button class="primary-btn" data-go="16">结束监测</button>
+        </section>
+
+        <!-- ==================== 15 智能闹钟 (INFOGRAPHIC DIAL!) ==================== -->
+        <section class="screen" id="screen-15" data-screen="15" aria-label="15 智能闹钟">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">智能闹钟</h2>
+          </header>
+
+          <div class="glass-card" style="position: absolute; left: 19px; top: 104px; width: 352px; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <div style="display: flex; width: 100%; align-items: flex-start;">
+              <div style="flex: 1; text-align: center; padding-top: 12px;">
+                <p id="s15BedTime" style="font-size: 24px; font-weight: 700; color: #fff; line-height: 28px; cursor: pointer;" title="点击切换作息方案">18:55</p>
+              </div>
+              <div style="flex: 1; text-align: center;">
+                <p id="s15WakeTime" style="font-size: 24px; font-weight: 700; color: #c8c5e2; line-height: 28px; cursor: pointer;" title="点击切换作息方案">10:20</p>
+              </div>
+            </div>
+
+            <!-- Interactive ClockDial with from-0 arc fill -->
+            <div id="s15ClockDial" style="position: relative; width: 224px; height: 224px; cursor: pointer;" title="点击切换睡眠时段预设">
+              <img src="./assets/7c32f317210c48a9.svg" alt="" style="position: absolute; inset: 0; width: 224px; height: 224px;" />
+              <svg width="224" height="224" viewBox="0 0 224 224" fill="none" style="position: absolute; inset: 0; overflow: visible;">
+                <path id="s15SleepArcPath" d="M20.69 89.66C24.467 74.2233 32.096 59.9961 42.8641 48.3083C53.6322 36.6204 67.1878 27.8534 82.2639 22.8267C97.34 17.7999 113.444 16.6775 129.072 19.5644C144.7 22.4512 159.34 29.2531 171.626 39.3343C183.911 49.4154 193.44 62.4468 199.322 77.2103C205.203 91.9739 207.246 107.988 205.259 123.755C203.272 139.522 197.319 154.528 187.958 167.371C178.597 180.213 166.133 190.473 151.73 197.19" stroke="#373166" stroke-width="28" stroke-linecap="round" />
+                <g id="s15DialTicks" opacity="0.9"></g>
+              </svg>
+              <img src="./assets/26d1088c31c83fae.svg" alt="" style="position: absolute; left: 13px; top: 84px; width: 16px; height: 12px;" />
+              <img src="./assets/378b404af94a2466.svg" alt="" style="position: absolute; left: 144px; top: 189px; width: 16px; height: 16px;" />
+              <img src="./assets/000ff4f033d37b3f.svg" alt="" style="position: absolute; left: 36px; top: 36px; width: 152px; height: 152px;" />
+              <div style="position: absolute; inset: 0; font-size: 12px; pointer-events: none;">
+                <span style="position: absolute; left: 112.5px; top: 52px; transform: translate(-50%,-50%); font-weight: 700; color: #fff;">12</span>
+                <span style="position: absolute; left: 142.5px; top: 60px; transform: translate(-50%,-50%); color: #8e8bae;">1</span>
+                <span style="position: absolute; left: 163.5px; top: 82px; transform: translate(-50%,-50%); color: #8e8bae;">2</span>
+                <span style="position: absolute; left: 172px; top: 112px; transform: translate(-50%,-50%); font-weight: 700; color: #fff;">3</span>
+                <span style="position: absolute; left: 163.5px; top: 142px; transform: translate(-50%,-50%); color: #8e8bae;">4</span>
+                <span style="position: absolute; left: 142.5px; top: 164px; transform: translate(-50%,-50%); color: #8e8bae;">5</span>
+                <span style="position: absolute; left: 112px; top: 172px; transform: translate(-50%,-50%); font-weight: 700; color: #fff;">6</span>
+                <span style="position: absolute; left: 82.5px; top: 164px; transform: translate(-50%,-50%); color: #8e8bae;">7</span>
+                <span style="position: absolute; left: 60.5px; top: 142px; transform: translate(-50%,-50%); color: #8e8bae;">8</span>
+                <span style="position: absolute; left: 52px; top: 112px; transform: translate(-50%,-50%); font-weight: 700; color: #fff;">9</span>
+                <span style="position: absolute; left: 60px; top: 82px; transform: translate(-50%,-50%); color: #8e8bae;">10</span>
+                <span style="position: absolute; left: 82px; top: 60px; transform: translate(-50%,-50%); color: #8e8bae;">11</span>
+                <img src="./assets/cb89a65e080e72de.svg" alt="" style="position: absolute; left: 93px; top: 93px; width: 37px; height: 37px;" />
+              </div>
+            </div>
+
+            <div style="text-align: center;">
+              <p id="s15DurationText" style="font-size: 16px; font-weight: 700; color: #fff; line-height: 24px; font-variant-numeric: tabular-nums;">15 小时 25 分钟</p>
+              <p style="font-size: 12px; color: #8e8bae; line-height: 16px; margin-top: 2px;">此定时满足你的睡眠目标。</p>
+            </div>
+          </div>
+
+          <div style="position: absolute; left: 19px; top: 496px; display: flex; gap: 12px;" id="weekdayPills15">
+            <button class="pill-btn weekday-pill active">一</button>
+            <button class="pill-btn weekday-pill active">二</button>
+            <button class="pill-btn weekday-pill active">三</button>
+            <button class="pill-btn weekday-pill active">四</button>
+            <button class="pill-btn weekday-pill active">五</button>
+            <button class="pill-btn weekday-pill">六</button>
+            <button class="pill-btn weekday-pill">日</button>
+          </div>
+
+          <div style="position: absolute; left: 19px; top: 552px; width: 352px; display: flex; flex-direction: column; gap: 12px;">
+            <div class="glass-row" style="height: 60px; border-radius: 16px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 12px;">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/329623a1640aa039.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <div style="flex: 1;"><p style="font-size: 15px; font-weight: 500; color: #fff;">智能唤醒</p><p style="font-size: 11.5px; color: #9a98b8;">范围 30分钟</p></div>
+              <button class="toggle-switch on" role="switch" aria-checked="true" aria-label="智能唤醒"></button>
+            </div>
+            <div class="glass-row" id="ringtoneRow15" style="height: 60px; border-radius: 16px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/8d9f3722df6121e8.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <span style="flex: 1; font-size: 15px; font-weight: 500; color: #fff;">铃声</span>
+              <span id="ringtoneName15" style="font-size: 14px; color: #a6a4c2;">自然微风</span>
+            </div>
+            <div class="glass-row" style="height: 60px; border-radius: 16px; padding: 0 16px 0 14px; display: flex; align-items: center; gap: 12px;">
+              <div class="icon-badge" style="width: 40px; height: 40px; border-radius: 20px;"><img src="./assets/0b1a5a5e680e7631.svg" alt="" style="width: 20px; height: 20px;" /></div>
+              <span style="flex: 1; font-size: 15px; font-weight: 500; color: #fff;">渐进音量</span>
+              <button class="toggle-switch on" role="switch" aria-checked="true" aria-label="渐进音量"></button>
+            </div>
+          </div>
+
+          <button class="primary-btn" style="top: 776px;" id="btnSaveAlarm">保存</button>
+        </section>
+
+        <!-- ==================== 16 睡眠报告 (MAIN INFOGRAPHICS!) ==================== -->
+        <section class="screen" id="screen-16" data-screen="16" aria-label="16 睡眠报告">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">睡眠报告</h2>
+          </header>
+
+          <div class="glass-row date-switcher">
+            <button class="date-arrow-btn" id="reportPrevDate" aria-label="前一天"><img src="./assets/47596340b2f71232.svg" alt="" style="width: 18px; height: 18px;" /></button>
+            <span id="reportDateLabel" style="font-size: 15px; font-weight: 500; color: #fff;">12月3日（周四）</span>
+            <button class="date-arrow-btn" id="reportNextDate" aria-label="后一天"><img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" /></button>
+          </div>
+
+          <!-- Figma Top Overview Glass Card (MetricsColumn + SleepRings) -->
+          <div class="glass-card" style="position: absolute; left: 19px; top: 158px; width: 352px; height: 282px; border-radius: 24px;">
+            <!-- 4 Animated Numeric Metrics -->
+            <div style="position: absolute; left: 14px; top: 34px; display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;"><img src="./assets/f8563f9ee244cd7b.svg" alt="" style="width: 20px; height: 20px;" /></div>
+                <div>
+                  <p style="font-size: 12px; color: #9d9bb8;">睡眠评分</p>
+                  <p id="metricScore" style="font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;">82分</p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;"><img src="./assets/e99b20952ad0397f.svg" alt="" style="width: 20px; height: 20px;" /></div>
+                <div>
+                  <p style="font-size: 12px; color: #9d9bb8;">总时长</p>
+                  <p id="metricTotal" style="font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;">7小时29分</p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;"><img src="./assets/a2d05b7e3afddcbf.svg" alt="" style="width: 20px; height: 20px;" /></div>
+                <div>
+                  <p style="font-size: 12px; color: #9d9bb8;">估算深睡</p>
+                  <p id="metricDeep" style="font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;">2小时21分</p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="icon-badge" style="width: 42px; height: 42px; border-radius: 21px;"><img src="./assets/9ce04324957e885f.svg" alt="" style="width: 20px; height: 20px;" /></div>
+                <div>
+                  <p style="font-size: 12px; color: #9d9bb8;">估算清醒</p>
+                  <p id="metricAwake" style="font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;">34分钟</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Perfectly Circular Concentric SleepRings SVG (uniform 16px center spacing / 5px visual gap, animates 0 -> target) -->
+            <div style="position: absolute; left: 186px; top: 46px; width: 160px; height: 190px;">
+              <svg width="160" height="190" viewBox="0 0 160 190" fill="none" style="display: block; overflow: visible;">
+                <!-- Subtle concentric circular track guides (cx=62, cy=95, r=76/60/44/28) -->
+                <path d="M 62 19 A 76 76 0 1 1 42.33 168.41" stroke="#D9A7FF" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round" />
+                <path d="M 62 35 A 60 60 0 1 1 56.77 154.77" stroke="#82D9ED" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round" />
+                <path d="M 62 51 A 44 44 0 0 1 71.15 138.04" stroke="#9EE6A2" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round" />
+                <path d="M 62 67 A 28 28 0 0 1 77.66 118.21" stroke="#FBE88D" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round" />
+                <!-- Animated foreground true circular arcs -->
+                <path id="sleepRing0" d="M 62 19 A 76 76 0 1 1 42.33 168.41" stroke="#D9A7FF" stroke-width="11" stroke-linecap="round" />
+                <path id="sleepRing1" d="M 62 35 A 60 60 0 1 1 56.77 154.77" stroke="#82D9ED" stroke-width="11" stroke-linecap="round" />
+                <path id="sleepRing2" d="M 62 51 A 44 44 0 0 1 71.15 138.04" stroke="#9EE6A2" stroke-width="11" stroke-linecap="round" />
+                <path id="sleepRing3" d="M 62 67 A 28 28 0 0 1 77.66 118.21" stroke="#FBE88D" stroke-width="11" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- SleepStagesCard (animated width 0 -> target) -->
+          <div class="glass-card" style="position: absolute; left: 19px; top: 456px; width: 352px; height: 114px; border-radius: 24px;">
+            <p style="position: absolute; left: 15px; top: 13px; font-size: 16px; font-weight: 700; color: #fff;">睡眠阶段</p>
+            <div class="stage-bar-wrap" id="reportStageBar">
+              <div class="stage-seg" style="width: 94px; background: #d9a7ff;"></div>
+              <div class="stage-seg" style="width: 140px; background: #82d9ed;"></div>
+              <div class="stage-seg" style="width: 46px; background: #9ee6a2;"></div>
+              <div class="stage-seg" style="width: 34px; background: #fbe88d;"></div>
+            </div>
+            <div style="position: absolute; left: 15px; top: 83px; width: 320px; display: flex; justify-content: space-between; font-size: 11.5px; color: #9d9bb8;">
+              <span>23:00</span><span>01:00</span><span>03:00</span><span>05:00</span><span>07:30</span>
+            </div>
+          </div>
+
+          <!-- SleepTrendCard (animated path 0 -> 100% + click to History) -->
+          <div class="glass-card" style="position: absolute; left: 19px; top: 584px; width: 352px; height: 130px; border-radius: 24px; cursor: pointer;" data-go="17" title="点击查看历史记录详情">
+            <p style="position: absolute; left: 15px; top: 13px; font-size: 16px; font-weight: 700; color: #fff;">睡眠趋势</p>
+            <span style="position: absolute; right: 16px; top: 16px; font-size: 11px; color: #a6a4c2;">查看历史 ›</span>
+            <svg width="320" height="68" viewBox="0 0 320 68" fill="none" style="position: absolute; left: 15px; top: 47px; overflow: visible;">
+              <path d="M0 8H320M0 26H320M0 44H320M0 62H320" stroke="white" stroke-opacity="0.1" />
+              <path id="reportTrendLine" d="M8 48L60 44L112 47L164 37L216 39L268 20L314 34" stroke="#D9A7FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <g id="reportTrendDots"></g>
+            </svg>
+          </div>
+
+          <p style="position: absolute; left: 50%; top: 724px; transform: translateX(-50%); font-size: 11.5px; color: #8d8bae; white-space: nowrap;">模拟数据，非医疗诊断</p>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item" data-go="04"><div class="tab-pill"><img src="./assets/6cd2d3a80e486523.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item" data-go="08"><div class="tab-pill"><img src="./assets/435c73b1e9076bac.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item active" data-go="16"><div class="tab-pill"><img src="./assets/e32b95864d515764.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item" data-go="18"><div class="tab-pill"><img src="./assets/4dab8f48524ae72c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== 17 历史记录 (ANIMATED MOOD TREND CHART!) ==================== -->
+        <section class="screen" id="screen-17" data-screen="17" aria-label="17 历史记录">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">历史记录</h2>
+          </header>
+
+          <div style="position: absolute; left: 20px; top: 100px; display: flex; gap: 10px;" id="periodTabs17">
+            <button class="pill-btn active" data-period="day" style="width: 110px; height: 34px; font-size: 13.5px;">日</button>
+            <button class="pill-btn" data-period="week" style="width: 110px; height: 34px; font-size: 13.5px;">周</button>
+            <button class="pill-btn" data-period="month" style="width: 110px; height: 34px; font-size: 13.5px;">月</button>
+          </div>
+
+          <!-- CalendarCard -->
+          <div class="glass-card" style="position: absolute; left: 19px; top: 152px; width: 352px; height: 324px; border-radius: 22px;">
+            <div style="position: absolute; left: 17px; top: 17px; width: 316px; height: 30px; display: flex; align-items: center; justify-content: space-between;">
+              <button class="date-arrow-btn" id="calPrevMonth" aria-label="上月"><img src="./assets/47596340b2f71232.svg" alt="" style="width: 18px; height: 18px;" /></button>
+              <span id="calMonthTitle" style="font-size: 16px; font-weight: 700; color: #fff;">2026年12月</span>
+              <button class="date-arrow-btn" id="calNextMonth" aria-label="下月"><img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" /></button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid17"></div>
+          </div>
+
+          <!-- ScoreTrendCard (SleepDurationChart) -->
+          <div class="glass-card" style="position: absolute; left: 19px; top: 494px; width: 352px; height: 232px; border-radius: 20px; padding: 14px 16px 12px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 28px;">
+              <span style="font-size: 16px; font-weight: 700; color: #fff;">睡眠评分趋势</span>
+              <div style="border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; background: linear-gradient(180deg, rgba(74,79,134,0.44), rgba(38,42,82,0.56)); padding: 5px 10px; display: flex; align-items: center; gap: 6px;">
+                <img src="./assets/d0f0983c8619352c.svg" alt="" style="width: 12px; height: 12px;" />
+                <span style="font-size: 11.5px; font-weight: 500; color: #ece0ff;">23:00 - 07:30</span>
+              </div>
+            </div>
+
+            <div style="position: relative; width: 320px; height: 162px; margin-top: 2px;" id="historyChartBox">
+              <!-- Y-axis & gridlines -->
+              <span style="position: absolute; left: 0; top: 18px; width: 24px; text-align: right; font-size: 10px; color: #918eb2;">10h</span>
+              <div style="position: absolute; left: 32px; top: 24px; width: 286px; height: 1px; background: rgba(255,255,255,0.06);"></div>
+              <span style="position: absolute; left: 0; top: 54px; width: 24px; text-align: right; font-size: 10px; color: #918eb2;">8h</span>
+              <div style="position: absolute; left: 32px; top: 60px; width: 286px; height: 1px; background: rgba(255,255,255,0.06);"></div>
+              <span style="position: absolute; left: 0; top: 90px; width: 24px; text-align: right; font-size: 10px; color: #918eb2;">6h</span>
+              <div style="position: absolute; left: 32px; top: 96px; width: 286px; height: 1px; background: rgba(255,255,255,0.06);"></div>
+              <span style="position: absolute; left: 0; top: 126px; width: 24px; text-align: right; font-size: 10px; color: #918eb2;">4h</span>
+              <div style="position: absolute; left: 32px; top: 132px; width: 286px; height: 1px; background: rgba(255,255,255,0.12);"></div>
+
+              <!-- Animated SVG Line + Area Fill -->
+              <svg width="320" height="162" viewBox="0 0 320 162" fill="none" style="position: absolute; inset: 0; overflow: visible;">
+                <defs>
+                  <linearGradient id="histAreaGrad" x1="174" y1="24" x2="174" y2="132" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D9A7FF" stop-opacity="0.32" />
+                    <stop offset="0.7" stop-color="#82D9ED" stop-opacity="0.08" />
+                    <stop offset="1" stop-color="#82D9ED" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="histLineGrad" x1="48" y1="80" x2="300" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D9A7FF" />
+                    <stop offset="0.55" stop-color="#B1B8FF" />
+                    <stop offset="1" stop-color="#82D9ED" />
+                  </linearGradient>
+                  <clipPath id="histAreaClip"><rect id="histAreaClipRect" x="48" y="0" width="0" height="132" /></clipPath>
+                </defs>
+                <path id="histAreaPath" fill="url(#histAreaGrad)" clip-path="url(#histAreaClip)" />
+                <line id="histDashLine" x1="300" y1="132" x2="300" y2="52" stroke="#D9A7FF" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="3 3" />
+                <path id="histStrokePath" stroke="url(#histLineGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+
+              <img id="histActiveGlow" src="./assets/865eb03a5a18895a.svg" alt="" style="position: absolute; left: 283px; top: 35px; width: 34px; height: 34px; pointer-events: none; transition: left 0.25s ease, top 0.25s ease;" />
+              <div id="histActivePill" style="position: absolute; left: 280px; top: 17px; border: 1px solid rgba(124,232,214,0.52); border-radius: 8px; background: linear-gradient(180deg, rgba(74,79,134,0.6), rgba(40,44,88,0.75)); padding: 2px 6px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.22); transition: left 0.25s ease, top 0.25s ease; z-index: 8;">
+                <span id="histActivePillVal" style="font-size: 10px; font-weight: 700; color: #7ce8d6; font-variant-numeric: tabular-nums;">8.5h</span>
+              </div>
+
+              <div id="histMoodPoints" style="position: absolute; inset: 0;"></div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 2px;">
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #a6a4c2;"><img src="./assets/2ca5b1aff3e3b36f.svg" alt="" style="width: 14px; height: 14px;" />睡眠优质</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #a6a4c2;"><img src="./assets/40fe5780bac4162e.svg" alt="" style="width: 14px; height: 14px;" />睡眠一般</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #a6a4c2;"><img src="./assets/a2547cb30bce392c.svg" alt="" style="width: 14px; height: 14px;" />睡眠较差</span>
+            </div>
+          </div>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item" data-go="04"><div class="tab-pill"><img src="./assets/6cd2d3a80e486523.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item" data-go="08"><div class="tab-pill"><img src="./assets/435c73b1e9076bac.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item active" data-go="16"><div class="tab-pill"><img src="./assets/e32b95864d515764.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item" data-go="18"><div class="tab-pill"><img src="./assets/4dab8f48524ae72c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== 18 我的 (ANIMATED GOAL RING!) ==================== -->
+        <section class="screen" id="screen-18" data-screen="18" aria-label="18 我的">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons"><img src="./assets/9691a0be6b8876f7.svg" alt="" /></div>
+          </div>
+          <header class="nav-header">
+            <button class="nav-back-btn" data-back aria-label="返回"><img src="./assets/0dfbba5c9bf76661.svg" alt="" /></button>
+            <h2 class="nav-title">我的</h2>
+          </header>
+
+          <div style="position: absolute; left: 19px; top: 104px; width: 352px; height: 66px; display: flex; align-items: center; gap: 16px;">
+            <div class="icon-badge" style="width: 62px; height: 62px; border-radius: 31px; border-color: rgba(255,255,255,0.36); background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0) 50%), linear-gradient(138deg, rgba(104,108,178,0.52), rgba(56,59,114,0.62) 73%);">
+              <img src="./assets/481d795410d38987.svg" alt="" style="width: 28px; height: 28px;" />
+            </div>
+            <div style="flex: 1;">
+              <p style="font-size: 22px; font-weight: 700; color: #fff;">小眠</p>
+              <p style="font-size: 13px; color: #9d9bb8; margin-top: 2px;">普通会员</p>
+            </div>
+            <img src="./assets/38e50fc00d623698.svg" alt="" style="width: 18px; height: 18px;" />
+          </div>
+
+          <!-- SleepGoalRing (animates from 0 -> 7.8h) -->
+          <div id="profileGoalRing" style="position: absolute; left: 136px; top: 186px; width: 118px; height: 118px; cursor: pointer;" title="点击调整睡眠目标">
+            <svg width="118" height="118" viewBox="0 0 118 118" fill="none" style="display: block; overflow: visible;">
+              <defs>
+                <filter id="goalGlow" x="-16" y="-16" width="150" height="150" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="5.5" result="blur" />
+                  <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.612 0 0 0 0 0.553 0 0 0 0 1 0 0 0 0.36 0" result="glow" />
+                  <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <linearGradient id="goalArcGrad" x1="9" y1="9" x2="78" y2="86" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#90A0FA" stop-opacity="0.94" />
+                  <stop offset="0.46" stop-color="#D6DCFF" stop-opacity="0.98" />
+                  <stop offset="1" stop-color="#E0B6FF" stop-opacity="0.94" />
+                </linearGradient>
+              </defs>
+              <circle cx="59" cy="59" r="50" stroke="#5A6098" stroke-opacity="0.36" stroke-width="11" />
+              <circle id="goalRingArc" cx="59" cy="59" r="50" stroke="url(#goalArcGrad)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 59 59)" filter="url(#goalGlow)" />
+            </svg>
+            <span style="position: absolute; left: 50%; top: 32px; transform: translateX(-50%); font-size: 11.5px; color: #a6a4c2; white-space: nowrap;">睡眠目标</span>
+            <span id="goalHoursValue" style="position: absolute; left: 50%; top: 56px; transform: translateX(-50%); font-size: 19px; font-weight: 700; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;">7.8 小时</span>
+          </div>
+
+          <div style="position: absolute; left: 19px; top: 322px; width: 352px; display: flex; flex-direction: column; gap: 8px;">
+            <div class="glass-row profile-menu-row" data-go="08">
+              <img src="./assets/44bb0e14c8d2b35f.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">收藏的声音</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row" data-go="05">
+              <img src="./assets/4daf5b417a669993.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">我的方案</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row" data-go="17">
+              <img src="./assets/6c0db75f5d085ac8.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">睡眠历史</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row" data-toast="会员中心即将开放，敬请期待">
+              <img src="./assets/216092d7d04af606.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">会员中心</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row">
+              <img src="./assets/bc74fedd280ee467.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">夜间模式</span>
+              <button class="toggle-switch on" id="toggleNightMode" role="switch" aria-checked="true" aria-label="夜间模式"></button>
+            </div>
+            <div class="glass-row profile-menu-row" data-toast="睡前提醒通知已开启（22:45）">
+              <img src="./assets/6c0db75f5d085ac8.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">通知设置</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row" data-toast="本地隐私加密保护中">
+              <img src="./assets/4daf5b417a669993.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">隐私与安全</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+            <div class="glass-row profile-menu-row" data-toast="感谢反馈，小睡眠会持续优化">
+              <img src="./assets/4daf5b417a669993.svg" alt="" style="width: 20px; height: 20px;" />
+              <span style="flex: 1; font-size: 14.5px; font-weight: 500; color: #fff;">帮助与反馈</span>
+              <img src="./assets/13bb62496c1625c8.svg" alt="" style="width: 16px; height: 16px;" />
+            </div>
+          </div>
+
+          <nav class="bottom-tab-bar" aria-label="底部导航">
+            <button class="tab-item" data-go="04"><div class="tab-pill"><img src="./assets/6cd2d3a80e486523.svg" alt="" /></div><span class="tab-label">首页</span></button>
+            <button class="tab-item" data-go="08"><div class="tab-pill"><img src="./assets/435c73b1e9076bac.svg" alt="" /></div><span class="tab-label">助眠</span></button>
+            <button class="tab-item" data-go="16"><div class="tab-pill"><img src="./assets/1caec2f52f55b9f8.svg" alt="" /></div><span class="tab-label">报告</span></button>
+            <button class="tab-item active" data-go="18"><div class="tab-pill"><img src="./assets/fd62fe5d84580f8c.svg" alt="" /></div><span class="tab-label">我的</span></button>
+          </nav>
+        </section>
+
+        <!-- ==================== Centered Save-Plan Alert Dialog (Screen 05) ==================== -->
+        <div class="ios-alert-overlay" id="savePlanModal" role="dialog" aria-modal="true" aria-labelledby="savePlanModalTitle" aria-describedby="savePlanModalDesc" aria-hidden="true">
+          <div class="ios-alert-card">
+            <div class="ios-alert-body">
+              <h3 class="ios-alert-title" id="savePlanModalTitle">保存个性化睡眠方案？</h3>
+              <p class="ios-alert-desc" id="savePlanModalDesc">已配置深夜雨声、定时关闭 30 分钟及智能闹钟 07:30，保存后将立即应用到今夜睡眠计划。</p>
+            </div>
+            <div class="ios-alert-actions">
+              <button type="button" class="ios-alert-btn" id="btnSavePlanCancel">取消</button>
+              <button type="button" class="ios-alert-btn primary" id="btnSavePlanConfirm">确认保存</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== On-Screen iOS Search Keyboard ==================== -->
+        <div class="ios-keyboard" id="iosKeyboard" aria-label="虚拟键盘" aria-hidden="true">
+          <div class="kb-toolbar">
+            <div class="kb-suggestions">
+              <button type="button" class="kb-suggest-btn" data-kb-insert="雨声">雨声</button>
+              <button type="button" class="kb-suggest-btn" data-kb-insert="深夜雨声">深夜雨声</button>
+              <button type="button" class="kb-suggest-btn" data-kb-insert="森林小雨">森林小雨</button>
+              <button type="button" class="kb-suggest-btn" data-kb-insert="海浪">海浪</button>
+            </div>
+            <button type="button" class="kb-done-btn" id="kbDoneBtn">完成</button>
+          </div>
+          <div class="kb-rows">
+            <div class="kb-row">
+              <button type="button" class="kb-key" data-kb-char="Q">Q</button>
+              <button type="button" class="kb-key" data-kb-char="W">W</button>
+              <button type="button" class="kb-key" data-kb-char="E">E</button>
+              <button type="button" class="kb-key" data-kb-char="R">R</button>
+              <button type="button" class="kb-key" data-kb-char="T">T</button>
+              <button type="button" class="kb-key" data-kb-char="Y">Y</button>
+              <button type="button" class="kb-key" data-kb-char="U">U</button>
+              <button type="button" class="kb-key" data-kb-char="I">I</button>
+              <button type="button" class="kb-key" data-kb-char="O">O</button>
+              <button type="button" class="kb-key" data-kb-char="P">P</button>
+            </div>
+            <div class="kb-row kb-row-mid">
+              <button type="button" class="kb-key" data-kb-char="A">A</button>
+              <button type="button" class="kb-key" data-kb-char="S">S</button>
+              <button type="button" class="kb-key" data-kb-char="D">D</button>
+              <button type="button" class="kb-key" data-kb-char="F">F</button>
+              <button type="button" class="kb-key" data-kb-char="G">G</button>
+              <button type="button" class="kb-key" data-kb-char="H">H</button>
+              <button type="button" class="kb-key" data-kb-char="J">J</button>
+              <button type="button" class="kb-key" data-kb-char="K">K</button>
+              <button type="button" class="kb-key" data-kb-char="L">L</button>
+            </div>
+            <div class="kb-row">
+              <button type="button" class="kb-key kb-fn" data-kb-action="shift" aria-label="切换大小写">⇧</button>
+              <button type="button" class="kb-key" data-kb-char="Z">Z</button>
+              <button type="button" class="kb-key" data-kb-char="X">X</button>
+              <button type="button" class="kb-key" data-kb-char="C">C</button>
+              <button type="button" class="kb-key" data-kb-char="V">V</button>
+              <button type="button" class="kb-key" data-kb-char="B">B</button>
+              <button type="button" class="kb-key" data-kb-char="N">N</button>
+              <button type="button" class="kb-key" data-kb-char="M">M</button>
+              <button type="button" class="kb-key kb-fn" data-kb-action="backspace" aria-label="删除">⌫</button>
+            </div>
+            <div class="kb-row kb-row-bottom">
+              <button type="button" class="kb-key kb-fn kb-wide" data-kb-action="mode">123</button>
+              <button type="button" class="kb-key kb-space" data-kb-char=" ">空格</button>
+              <button type="button" class="kb-key kb-return" data-kb-action="search">搜索</button>
+            </div>
+          </div>
+          <div class="kb-home-indicator" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
