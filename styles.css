@@ -1161,13 +1161,28 @@ html, body {
   color: #ffffff;
 }
 
+.hot-search-box {
+  position: absolute;
+  left: 19px;
+  top: 312px;
+  width: 352px;
+  height: 84px;
+  border-radius: 16px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
 .hot-card {
   position: relative;
-  height: 82px;
+  width: 72px;
+  height: 72px;
   border-radius: 14px;
   background: rgba(28, 32, 66, 0.72);
   overflow: hidden;
-  box-shadow: 0 6px 16px rgba(7, 8, 24, 0.36);
+  box-shadow: 0 4px 12px rgba(7, 8, 24, 0.36);
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
@@ -1176,11 +1191,10 @@ html, body {
 
 .hot-photo-frame {
   position: absolute;
-  inset: 3px;
-  border-radius: 11px;
+  inset: 0;
+  border-radius: 14px;
   overflow: hidden;
   z-index: 2;
-  box-shadow: 0 1px 4px rgba(8, 10, 28, 0.22);
 }
 
 .hot-photo-frame img {
