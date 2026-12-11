@@ -60,10 +60,10 @@
     breathRaf: 0,
     // Screen 13 Schedule
     s13ScheduleIdx: 0,
-    // Screen 15 Alarm
+    // Screen 15 Alarm (12-hour dial matching clock face numerals 12,1..11; 720 min per circle)
     s15PresetIdx: 0,
-    s15BedMin: 18 * 60 + 55,
-    s15WakeMin: 10 * 60 + 20,
+    s15BedMin: 9 * 60 + 25,   // 21:25 -> sits at 9:25 on dial (matching Figma)
+    s15WakeMin: 5 * 60 + 15,  // 05:15 -> sits at 5:15 on dial (7h 50m duration, matching Figma)
     s15RingtoneIdx: 0,
     // Screen 16 Report
     reportDayIdx: 2, // default 12月3日（周四）
@@ -790,31 +790,43 @@
   }
 
   /* =========================================================
-     4. SCREEN 15: 智能闹钟 (ActiveSleepArc + Radial Ticks + Draggable Handles)
+     4. SCREEN 15: 智能闹钟 (12h Clock-Aligned ActiveSleepArc + Draggable Handles)
      ========================================================= */
+  const S15_CYCLE_MIN = 12 * 60; // 720 min = 360 deg (1 hour = 30 deg, matches dial 12,1..11)
   const S15_PRESETS = [
-    { bedMin: 18 * 60 + 55, wakeMin: 10 * 60 + 20 }, // 18:55 -> 10:20 (15h 25m)
-    { bedMin: 23 * 60 + 0, wakeMin: 7 * 60 + 30 },   // 23:00 -> 07:30 (8h 30m)
-    { bedMin: 22 * 60 + 30, wakeMin: 6 * 60 + 45 },  // 22:30 -> 06:45 (8h 15m)
+    { bedMin: 9 * 60 + 25, wakeMin: 5 * 60 + 15 },  // 21:25 (9:25) -> 05:15 (5:15) = 7h 50m
+    { bedMin: 11 * 60, wakeMin: 7 * 60 + 30 },      // 23:00 (11:00) -> 07:30 (7:30) = 8h 30m
+    { bedMin: 10 * 60 + 30, wakeMin: 6 * 60 + 45 }, // 22:30 (10:30) -> 06:45 (6:45) = 8h 15m
   ];
   const RINGTONES = ['自然微风', '晨光鸟鸣', '温柔海浪', '森林清泉'];
 
   const S15_CX = 112;
   const S15_CY = 112;
   const S15_R = 94;
-  const S15_MIN_DUR = 60;       // 1 hour minimum
-  const S15_MAX_DUR = 23 * 60;  // 23 hours maximum
+  const S15_MIN_DUR = 30;            // 30 minutes minimum separation
+  const S15_MAX_DUR = 11 * 60 + 30;  // 11h 30m maximum on 12-hour dial
 
-  function formatClockHHMM(mins) {
-    const m = ((Math.round(mins) % 1440) + 1440) % 1440;
-    const h = Math.floor(m / 60);
+  function formatBedClockHHMM(mins) {
+    const m = ((Math.round(mins) % S15_CYCLE_MIN) + S15_CYCLE_MIN) % S15_CYCLE_MIN;
+    const rawH = Math.floor(m / 60);
+    // Evening bedtime mapping on 12h dial: 6..11 -> 18..23, 12 -> 00, 1..5 -> 01..05
+    const displayH = rawH === 0 ? 0 : rawH >= 6 ? rawH + 12 : rawH;
     const mm = m % 60;
-    return `${h < 10 ? '0' + h : h}:${mm < 10 ? '0' + mm : mm}`;
+    return `${displayH < 10 ? '0' + displayH : displayH}:${mm < 10 ? '0' + mm : mm}`;
+  }
+
+  function formatWakeClockHHMM(mins) {
+    const m = ((Math.round(mins) % S15_CYCLE_MIN) + S15_CYCLE_MIN) % S15_CYCLE_MIN;
+    const rawH = Math.floor(m / 60);
+    // Morning wake mapping on 12h dial: 12 -> 12, 1..11 -> 01..11
+    const displayH = rawH === 0 ? 12 : rawH;
+    const mm = m % 60;
+    return `${displayH < 10 ? '0' + displayH : displayH}:${mm < 10 ? '0' + mm : mm}`;
   }
 
   function calcS15Duration(bedMin, wakeMin) {
-    let d = ((wakeMin - bedMin) % 1440 + 1440) % 1440;
-    if (d === 0) d = 1440;
+    let d = ((wakeMin - bedMin) % S15_CYCLE_MIN + S15_CYCLE_MIN) % S15_CYCLE_MIN;
+    if (d === 0) d = S15_CYCLE_MIN;
     return d;
   }
 
@@ -829,7 +841,7 @@
   function buildAlarmDialTicks() {
     const g = document.getElementById('s15DialTicks');
     if (!g || g.childElementCount > 0) return;
-    // Generate 96 full-circle radial ticks (one every 15 minutes / 3.75 deg)
+    // Generate 96 full-circle radial ticks (3.75 deg spacing)
     const rIn = 89;
     const rOut = 99;
     const count = 96;
@@ -858,8 +870,8 @@
     const wakeHandle = document.getElementById('s15WakeHandle');
     const ticks = document.querySelectorAll('#s15DialTicks line');
 
-    const startDeg = ((((bedMin % 1440) + 1440) % 1440) / 1440) * 360;
-    const sweepDeg = Math.max(0, Math.min(359.5, (sweepMin / 1440) * 360));
+    const startDeg = ((((bedMin % S15_CYCLE_MIN) + S15_CYCLE_MIN) % S15_CYCLE_MIN) / S15_CYCLE_MIN) * 360;
+    const sweepDeg = Math.max(0, Math.min(359.5, (sweepMin / S15_CYCLE_MIN) * 360));
     const endDeg = (startDeg + sweepDeg) % 360;
 
     const pStart = s15Polar(startDeg, S15_R);
@@ -908,8 +920,8 @@
     const hintEl = document.getElementById('s15GoalHint');
     const orbitAlarm = document.getElementById('orbitAlarmLabel');
 
-    const bedStr = formatClockHHMM(bedMin);
-    const wakeStr = formatClockHHMM(wakeMin);
+    const bedStr = formatBedClockHHMM(bedMin);
+    const wakeStr = formatWakeClockHHMM(wakeMin);
     if (bedEl) bedEl.textContent = bedStr;
     if (wakeEl) wakeEl.textContent = wakeStr;
     if (orbitAlarm) orbitAlarm.textContent = wakeStr;
@@ -975,8 +987,8 @@
       const dy = py - S15_CY;
       const dist = Math.hypot(dx, dy);
       const degFromTop = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
-      const rawMin = (degFromTop / 360) * 1440;
-      const snappedMin = (Math.round(rawMin / 5) * 5) % 1440;
+      const rawMin = (degFromTop / 360) * S15_CYCLE_MIN;
+      const snappedMin = (Math.round(rawMin / 5) * 5) % S15_CYCLE_MIN;
       return { px, py, dist, degFromTop, rawMin, snappedMin };
     };
 
@@ -990,8 +1002,8 @@
 
     dial.addEventListener('pointerdown', (ev) => {
       const info = getPointerDialInfo(ev);
-      const bedDeg = (state.s15BedMin / 1440) * 360;
-      const wakeDeg = (state.s15WakeMin / 1440) * 360;
+      const bedDeg = (state.s15BedMin / S15_CYCLE_MIN) * 360;
+      const wakeDeg = (state.s15WakeMin / S15_CYCLE_MIN) * 360;
       const pBed = s15Polar(bedDeg, S15_R);
       const pWake = s15Polar(wakeDeg, S15_R);
       const distWake = Math.hypot(info.px - pWake.x, info.py - pWake.y);
@@ -1006,16 +1018,16 @@
         dragMode = 'bed';
       } else if (info.dist >= 68 && info.dist <= 118) {
         const curDur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
-        const sweepDeg = (curDur / 1440) * 360;
+        const sweepDeg = (curDur / S15_CYCLE_MIN) * 360;
         const relDeg = (info.degFromTop - bedDeg + 360) % 360;
         if (relDeg <= sweepDeg) {
           dragMode = 'arc';
         } else {
           // Clicking anywhere on the outer dark track jumps & drags the alarm handle there
           dragMode = 'wake';
-          let jumpDur = ((info.snappedMin - state.s15BedMin) % 1440 + 1440) % 1440;
+          let jumpDur = ((info.snappedMin - state.s15BedMin) % S15_CYCLE_MIN + S15_CYCLE_MIN) % S15_CYCLE_MIN;
           jumpDur = Math.max(S15_MIN_DUR, Math.min(S15_MAX_DUR, jumpDur));
-          state.s15WakeMin = (state.s15BedMin + jumpDur) % 1440;
+          state.s15WakeMin = (state.s15BedMin + jumpDur) % S15_CYCLE_MIN;
         }
       } else {
         return;
@@ -1044,8 +1056,8 @@
       ev.preventDefault();
       const info = getPointerDialInfo(ev);
       let delta = info.rawMin - lastRawMin;
-      if (delta > 720) delta -= 1440;
-      if (delta < -720) delta += 1440;
+      if (delta > S15_CYCLE_MIN / 2) delta -= S15_CYCLE_MIN;
+      if (delta < -S15_CYCLE_MIN / 2) delta += S15_CYCLE_MIN;
       lastRawMin = info.rawMin;
 
       if (dragMode === 'wake') {
@@ -1054,19 +1066,19 @@
           S15_MIN_DUR,
           Math.min(S15_MAX_DUR, Math.round(accumDur / 5) * 5)
         );
-        state.s15WakeMin = (state.s15BedMin + snappedDur) % 1440;
+        state.s15WakeMin = (state.s15BedMin + snappedDur) % S15_CYCLE_MIN;
       } else if (dragMode === 'bed') {
         accumDur = Math.max(S15_MIN_DUR, Math.min(S15_MAX_DUR, accumDur - delta));
         const snappedDur = Math.max(
           S15_MIN_DUR,
           Math.min(S15_MAX_DUR, Math.round(accumDur / 5) * 5)
         );
-        state.s15BedMin = ((state.s15WakeMin - snappedDur) % 1440 + 1440) % 1440;
+        state.s15BedMin = ((state.s15WakeMin - snappedDur) % S15_CYCLE_MIN + S15_CYCLE_MIN) % S15_CYCLE_MIN;
       } else if (dragMode === 'arc') {
         const dur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
-        accumBed = ((accumBed + delta) % 1440 + 1440) % 1440;
-        state.s15BedMin = (Math.round(accumBed / 5) * 5) % 1440;
-        state.s15WakeMin = (state.s15BedMin + dur) % 1440;
+        accumBed = ((accumBed + delta) % S15_CYCLE_MIN + S15_CYCLE_MIN) % S15_CYCLE_MIN;
+        state.s15BedMin = (Math.round(accumBed / 5) * 5) % S15_CYCLE_MIN;
+        state.s15WakeMin = (state.s15BedMin + dur) % S15_CYCLE_MIN;
       }
 
       const curDur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
