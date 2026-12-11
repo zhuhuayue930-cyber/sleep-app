@@ -62,6 +62,8 @@
     s13ScheduleIdx: 0,
     // Screen 15 Alarm
     s15PresetIdx: 0,
+    s15BedMin: 18 * 60 + 55,
+    s15WakeMin: 10 * 60 + 20,
     s15RingtoneIdx: 0,
     // Screen 16 Report
     reportDayIdx: 2, // default 12月3日（周四）
@@ -788,86 +790,305 @@
   }
 
   /* =========================================================
-     4. SCREEN 15: 智能闹钟 (ActiveSleepArc + Radial Ticks + Duration)
+     4. SCREEN 15: 智能闹钟 (ActiveSleepArc + Radial Ticks + Draggable Handles)
      ========================================================= */
   const S15_PRESETS = [
-    { bed: '18:55', wake: '10:20', totalMin: 15 * 60 + 25, arcRatio: 1.0 },
-    { bed: '23:00', wake: '07:30', totalMin: 8 * 60 + 30, arcRatio: 0.72 },
-    { bed: '22:30', wake: '06:45', totalMin: 8 * 60 + 15, arcRatio: 0.68 },
+    { bedMin: 18 * 60 + 55, wakeMin: 10 * 60 + 20 }, // 18:55 -> 10:20 (15h 25m)
+    { bedMin: 23 * 60 + 0, wakeMin: 7 * 60 + 30 },   // 23:00 -> 07:30 (8h 30m)
+    { bedMin: 22 * 60 + 30, wakeMin: 6 * 60 + 45 },  // 22:30 -> 06:45 (8h 15m)
   ];
   const RINGTONES = ['自然微风', '晨光鸟鸣', '温柔海浪', '森林清泉'];
+
+  const S15_CX = 112;
+  const S15_CY = 112;
+  const S15_R = 94;
+  const S15_MIN_DUR = 60;       // 1 hour minimum
+  const S15_MAX_DUR = 23 * 60;  // 23 hours maximum
+
+  function formatClockHHMM(mins) {
+    const m = ((Math.round(mins) % 1440) + 1440) % 1440;
+    const h = Math.floor(m / 60);
+    const mm = m % 60;
+    return `${h < 10 ? '0' + h : h}:${mm < 10 ? '0' + mm : mm}`;
+  }
+
+  function calcS15Duration(bedMin, wakeMin) {
+    let d = ((wakeMin - bedMin) % 1440 + 1440) % 1440;
+    if (d === 0) d = 1440;
+    return d;
+  }
+
+  function s15Polar(degFromTop, radius = S15_R) {
+    const rad = ((degFromTop - 90) * Math.PI) / 180;
+    return {
+      x: S15_CX + radius * Math.cos(rad),
+      y: S15_CY + radius * Math.sin(rad),
+    };
+  }
 
   function buildAlarmDialTicks() {
     const g = document.getElementById('s15DialTicks');
     if (!g || g.childElementCount > 0) return;
-    // Generate 64 clean radial ticks along the sleep arc (-157deg to +66deg)
-    const cx = 112;
-    const cy = 112;
+    // Generate 96 full-circle radial ticks (one every 15 minutes / 3.75 deg)
     const rIn = 89;
     const rOut = 99;
-    const startDeg = -158;
-    const endDeg = 64;
-    const count = 64;
+    const count = 96;
     for (let i = 0; i < count; i++) {
-      const deg = startDeg + ((endDeg - startDeg) * i) / (count - 1);
-      const rad = (deg * Math.PI) / 180;
+      const degFromTop = (i * 360) / count;
+      const p1 = s15Polar(degFromTop, rIn);
+      const p2 = s15Polar(degFromTop, rOut);
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', (cx + rIn * Math.cos(rad)).toFixed(2));
-      line.setAttribute('y1', (cy + rIn * Math.sin(rad)).toFixed(2));
-      line.setAttribute('x2', (cx + rOut * Math.cos(rad)).toFixed(2));
-      line.setAttribute('y2', (cy + rOut * Math.sin(rad)).toFixed(2));
+      line.setAttribute('x1', p1.x.toFixed(2));
+      line.setAttribute('y1', p1.y.toFixed(2));
+      line.setAttribute('x2', p2.x.toFixed(2));
+      line.setAttribute('y2', p2.y.toFixed(2));
       line.setAttribute('stroke', '#241F4A');
       line.setAttribute('stroke-width', '1.6');
       line.setAttribute('stroke-linecap', 'round');
+      line.dataset.deg = degFromTop.toFixed(3);
       line.style.opacity = '0';
       g.appendChild(line);
     }
   }
 
-  function animateAlarmDialFromZero() {
+  function renderAlarmDialGeometry(bedMin, sweepMin) {
     buildAlarmDialTicks();
-    const preset = S15_PRESETS[state.s15PresetIdx];
+    const arcPath = document.getElementById('s15SleepArcPath');
+    const bedHandle = document.getElementById('s15BedHandle');
+    const wakeHandle = document.getElementById('s15WakeHandle');
+    const ticks = document.querySelectorAll('#s15DialTicks line');
+
+    const startDeg = ((((bedMin % 1440) + 1440) % 1440) / 1440) * 360;
+    const sweepDeg = Math.max(0, Math.min(359.5, (sweepMin / 1440) * 360));
+    const endDeg = (startDeg + sweepDeg) % 360;
+
+    const pStart = s15Polar(startDeg, S15_R);
+    const pEnd = s15Polar(endDeg, S15_R);
+
+    if (arcPath) {
+      arcPath.style.strokeDasharray = '';
+      arcPath.style.strokeDashoffset = '';
+      if (sweepDeg < 0.6) {
+        arcPath.setAttribute(
+          'd',
+          `M ${pStart.x.toFixed(2)} ${pStart.y.toFixed(2)} L ${(pStart.x + 0.05).toFixed(2)} ${pStart.y.toFixed(2)}`
+        );
+      } else {
+        const largeArc = sweepDeg > 180 ? 1 : 0;
+        arcPath.setAttribute(
+          'd',
+          `M ${pStart.x.toFixed(2)} ${pStart.y.toFixed(2)} A ${S15_R} ${S15_R} 0 ${largeArc} 1 ${pEnd.x.toFixed(2)} ${pEnd.y.toFixed(2)}`
+        );
+      }
+    }
+
+    if (bedHandle) {
+      bedHandle.style.left = `${pStart.x.toFixed(2)}px`;
+      bedHandle.style.top = `${pStart.y.toFixed(2)}px`;
+    }
+
+    if (wakeHandle) {
+      wakeHandle.style.left = `${pEnd.x.toFixed(2)}px`;
+      wakeHandle.style.top = `${pEnd.y.toFixed(2)}px`;
+    }
+
+    const handleMarginDeg = 10.5;
+    ticks.forEach((tk) => {
+      const deg = Number(tk.dataset.deg || 0);
+      const offset = (deg - startDeg + 360) % 360;
+      const visible = sweepDeg > handleMarginDeg * 2 && offset >= handleMarginDeg && offset <= sweepDeg - handleMarginDeg;
+      tk.style.opacity = visible ? '0.95' : '0';
+    });
+  }
+
+  function updateAlarmReadouts(bedMin, wakeMin, displayDurationMin) {
     const bedEl = document.getElementById('s15BedTime');
     const wakeEl = document.getElementById('s15WakeTime');
     const durEl = document.getElementById('s15DurationText');
-    const arcPath = document.getElementById('s15SleepArcPath');
-    const ticks = document.querySelectorAll('#s15DialTicks line');
-
-    if (bedEl) bedEl.textContent = preset.bed;
-    if (wakeEl) wakeEl.textContent = preset.wake;
-    if (durEl) durEl.textContent = '0 小时 00 分钟';
+    const hintEl = document.getElementById('s15GoalHint');
     const orbitAlarm = document.getElementById('orbitAlarmLabel');
-    if (orbitAlarm) orbitAlarm.textContent = preset.wake;
 
-    if (arcPath) {
-      const len = arcPath.getTotalLength();
-      arcPath.style.strokeDasharray = `${len}`;
-      arcPath.style.strokeDashoffset = `${len}`;
+    const bedStr = formatClockHHMM(bedMin);
+    const wakeStr = formatClockHHMM(wakeMin);
+    if (bedEl) bedEl.textContent = bedStr;
+    if (wakeEl) wakeEl.textContent = wakeStr;
+    if (orbitAlarm) orbitAlarm.textContent = wakeStr;
 
-      tween({
-        duration: 1150,
-        easing: easeOutQuart,
-        onUpdate: (p) => {
-          const curRatio = preset.arcRatio * p;
-          arcPath.style.strokeDashoffset = `${len * (1 - curRatio)}`;
-          const visibleTicks = Math.floor(ticks.length * curRatio);
-          ticks.forEach((tk, idx) => {
-            tk.style.opacity = idx < visibleTicks ? '0.95' : '0';
-          });
-        },
-      });
+    const mins = Math.max(0, Math.round(displayDurationMin));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (durEl) durEl.textContent = `${h} 小时 ${m < 10 ? '0' + m : m} 分钟`;
+
+    if (hintEl) {
+      const targetDur = calcS15Duration(bedMin, wakeMin);
+      hintEl.textContent =
+        targetDur >= 420 ? '此定时满足你的睡眠目标。' : '未达到 7 小时建议睡眠时长。';
     }
+  }
+
+  function animateAlarmDialFromZero() {
+    buildAlarmDialTicks();
+    const bedMin = state.s15BedMin;
+    const wakeMin = state.s15WakeMin;
+    const totalMin = calcS15Duration(bedMin, wakeMin);
+
+    updateAlarmReadouts(bedMin, wakeMin, 0);
+    renderAlarmDialGeometry(bedMin, 0);
+
+    tween({
+      duration: 1150,
+      easing: easeOutQuart,
+      onUpdate: (p) => {
+        renderAlarmDialGeometry(bedMin, totalMin * p);
+      },
+    });
 
     tween({
       duration: 1050,
       easing: easeOutCubic,
       onUpdate: (p) => {
-        const mins = Math.round(preset.totalMin * p);
-        const h = Math.floor(mins / 60);
-        const m = mins % 60;
-        if (durEl) durEl.textContent = `${h} 小时 ${m < 10 ? '0' + m : m} 分钟`;
+        updateAlarmReadouts(bedMin, wakeMin, totalMin * p);
       },
     });
+  }
+
+  function bindAlarmDialDrag() {
+    const dial = document.getElementById('s15ClockDial');
+    const bedHandle = document.getElementById('s15BedHandle');
+    const wakeHandle = document.getElementById('s15WakeHandle');
+    const bedTimeEl = document.getElementById('s15BedTime');
+    const wakeTimeEl = document.getElementById('s15WakeTime');
+    if (!dial) return;
+
+    let dragMode = null; // 'wake' | 'bed' | 'arc'
+    let lastRawMin = 0;
+    let accumDur = 0;
+    let accumBed = 0;
+
+    const getPointerDialInfo = (ev) => {
+      const rect = dial.getBoundingClientRect();
+      const scaleX = rect.width / 224 || 1;
+      const scaleY = rect.height / 224 || 1;
+      const px = (ev.clientX - rect.left) / scaleX;
+      const py = (ev.clientY - rect.top) / scaleY;
+      const dx = px - S15_CX;
+      const dy = py - S15_CY;
+      const dist = Math.hypot(dx, dy);
+      const degFromTop = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
+      const rawMin = (degFromTop / 360) * 1440;
+      const snappedMin = (Math.round(rawMin / 5) * 5) % 1440;
+      return { px, py, dist, degFromTop, rawMin, snappedMin };
+    };
+
+    const setDragClasses = (mode) => {
+      dial.classList.toggle('is-dragging', Boolean(mode));
+      wakeHandle?.classList.toggle('is-dragging', mode === 'wake' || mode === 'arc');
+      bedHandle?.classList.toggle('is-dragging', mode === 'bed' || mode === 'arc');
+      wakeTimeEl?.classList.toggle('is-active', mode === 'wake' || mode === 'arc');
+      bedTimeEl?.classList.toggle('is-active', mode === 'bed' || mode === 'arc');
+    };
+
+    dial.addEventListener('pointerdown', (ev) => {
+      const info = getPointerDialInfo(ev);
+      const bedDeg = (state.s15BedMin / 1440) * 360;
+      const wakeDeg = (state.s15WakeMin / 1440) * 360;
+      const pBed = s15Polar(bedDeg, S15_R);
+      const pWake = s15Polar(wakeDeg, S15_R);
+      const distWake = Math.hypot(info.px - pWake.x, info.py - pWake.y);
+      const distBed = Math.hypot(info.px - pBed.x, info.py - pBed.y);
+
+      const hitWake = Boolean(ev.target.closest('#s15WakeHandle')) || (distWake <= 24 && distWake <= distBed);
+      const hitBed = !hitWake && (Boolean(ev.target.closest('#s15BedHandle')) || distBed <= 24);
+
+      if (hitWake) {
+        dragMode = 'wake';
+      } else if (hitBed) {
+        dragMode = 'bed';
+      } else if (info.dist >= 68 && info.dist <= 118) {
+        const curDur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
+        const sweepDeg = (curDur / 1440) * 360;
+        const relDeg = (info.degFromTop - bedDeg + 360) % 360;
+        if (relDeg <= sweepDeg) {
+          dragMode = 'arc';
+        } else {
+          // Clicking anywhere on the outer dark track jumps & drags the alarm handle there
+          dragMode = 'wake';
+          let jumpDur = ((info.snappedMin - state.s15BedMin) % 1440 + 1440) % 1440;
+          jumpDur = Math.max(S15_MIN_DUR, Math.min(S15_MAX_DUR, jumpDur));
+          state.s15WakeMin = (state.s15BedMin + jumpDur) % 1440;
+        }
+      } else {
+        return;
+      }
+
+      ev.preventDefault();
+      cancelActiveTweens();
+
+      lastRawMin = info.rawMin;
+      accumDur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
+      accumBed = state.s15BedMin;
+
+      renderAlarmDialGeometry(state.s15BedMin, accumDur);
+      updateAlarmReadouts(state.s15BedMin, state.s15WakeMin, accumDur);
+      setDragClasses(dragMode);
+
+      try {
+        dial.setPointerCapture(ev.pointerId);
+      } catch (_) {
+        // Ignore if pointer capture is unavailable
+      }
+    });
+
+    dial.addEventListener('pointermove', (ev) => {
+      if (!dragMode) return;
+      ev.preventDefault();
+      const info = getPointerDialInfo(ev);
+      let delta = info.rawMin - lastRawMin;
+      if (delta > 720) delta -= 1440;
+      if (delta < -720) delta += 1440;
+      lastRawMin = info.rawMin;
+
+      if (dragMode === 'wake') {
+        accumDur = Math.max(S15_MIN_DUR, Math.min(S15_MAX_DUR, accumDur + delta));
+        const snappedDur = Math.max(
+          S15_MIN_DUR,
+          Math.min(S15_MAX_DUR, Math.round(accumDur / 5) * 5)
+        );
+        state.s15WakeMin = (state.s15BedMin + snappedDur) % 1440;
+      } else if (dragMode === 'bed') {
+        accumDur = Math.max(S15_MIN_DUR, Math.min(S15_MAX_DUR, accumDur - delta));
+        const snappedDur = Math.max(
+          S15_MIN_DUR,
+          Math.min(S15_MAX_DUR, Math.round(accumDur / 5) * 5)
+        );
+        state.s15BedMin = ((state.s15WakeMin - snappedDur) % 1440 + 1440) % 1440;
+      } else if (dragMode === 'arc') {
+        const dur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
+        accumBed = ((accumBed + delta) % 1440 + 1440) % 1440;
+        state.s15BedMin = (Math.round(accumBed / 5) * 5) % 1440;
+        state.s15WakeMin = (state.s15BedMin + dur) % 1440;
+      }
+
+      const curDur = calcS15Duration(state.s15BedMin, state.s15WakeMin);
+      renderAlarmDialGeometry(state.s15BedMin, curDur);
+      updateAlarmReadouts(state.s15BedMin, state.s15WakeMin, curDur);
+    });
+
+    const endDrag = (ev) => {
+      if (!dragMode) return;
+      dragMode = null;
+      setDragClasses(null);
+      try {
+        if (ev?.pointerId != null && dial.hasPointerCapture(ev.pointerId)) {
+          dial.releasePointerCapture(ev.pointerId);
+        }
+      } catch (_) {
+        // Ignore
+      }
+    };
+
+    dial.addEventListener('pointerup', endDrag);
+    dial.addEventListener('pointercancel', endDrag);
   }
 
   /* =========================================================
@@ -1786,13 +2007,17 @@
       showToast('已重播睡眠结构填充动画');
     });
 
-    // Screen 15: Alarm Dial & Weekdays & Ringtone
+    // Screen 15: Alarm Dial Drag + Preset Cycle + Weekdays + Ringtone
+    bindAlarmDialDrag();
+
     const cycleAlarmPreset = () => {
       state.s15PresetIdx = (state.s15PresetIdx + 1) % S15_PRESETS.length;
+      const preset = S15_PRESETS[state.s15PresetIdx];
+      state.s15BedMin = preset.bedMin;
+      state.s15WakeMin = preset.wakeMin;
       cancelActiveTweens();
       animateAlarmDialFromZero();
     };
-    document.getElementById('s15ClockDial')?.addEventListener('click', cycleAlarmPreset);
     document.getElementById('s15BedTime')?.addEventListener('click', cycleAlarmPreset);
     document.getElementById('s15WakeTime')?.addEventListener('click', cycleAlarmPreset);
 
@@ -1890,11 +2115,15 @@
     bindInteractions();
     startAmbientLoops();
 
-    // Respect URL hash (e.g., #16 or #12) if provided
-    const hash = window.location.hash.replace('#', '');
-    if (hash && document.getElementById(`screen-${hash}`)) {
-      navigateTo(hash, false);
-    }
+    // Respect URL hash (e.g., #16 or #12) if provided, and respond to hash changes
+    const applyHashRoute = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(`screen-${hash}`)) {
+        navigateTo(hash, false);
+      }
+    };
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
   }
 
   if (document.readyState === 'loading') {
