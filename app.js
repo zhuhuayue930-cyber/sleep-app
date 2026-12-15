@@ -35,6 +35,8 @@
     history: ['01'],
     activeTweens: [],
     toastTimer: null,
+    transitionTimer: null,
+    entranceTimer: null,
     // Screen 09 Mixer
     mixerPlaying: true,
     mixerPresetIdx: 0,
@@ -266,7 +268,7 @@
         </span>
         <span>${s.name}</span>
       `;
-      btn.addEventListener('click', () => navigateTo(s.id));
+      btn.addEventListener('click', () => navigateTo(s.id, true, { direction: 'auto' }));
       grid.appendChild(btn);
     });
   }
@@ -277,13 +279,67 @@
     });
   }
 
-  function navigateTo(screenId, pushHistory = true) {
-    if (!document.getElementById(`screen-${screenId}`)) return;
+  const TRANS_CLASSES = [
+    'leaving',
+    'anim-in',
+    'anim-out',
+    'trans-push',
+    'trans-pop',
+  ];
+
+  function pickTransitionType(fromId, toId, direction) {
+    if (direction === 'back') {
+      return { cls: 'trans-pop', duration: 400 };
+    }
+    return { cls: 'trans-push', duration: 420 };
+  }
+
+  function clearScreenTransitions() {
+    if (state.transitionTimer) {
+      clearTimeout(state.transitionTimer);
+      state.transitionTimer = null;
+    }
+    document.querySelectorAll('.screen').forEach((s) => {
+      s.classList.remove(...TRANS_CLASSES);
+    });
+  }
+
+  function navigateTo(screenId, pushHistory = true, options = {}) {
+    const nextEl = document.getElementById(`screen-${screenId}`);
+    if (!nextEl) return;
 
     const prev = state.currentScreen;
-    if (prev !== screenId) {
-      document.getElementById(`screen-${prev}`)?.classList.remove('active');
-      document.getElementById(`screen-${screenId}`)?.classList.add('active');
+    const prevEl = document.getElementById(`screen-${prev}`);
+    const direction = options.direction || (pushHistory ? 'forward' : 'back');
+    const instant = Boolean(options.instant);
+    const changed = prev !== screenId;
+
+    if (state.entranceTimer) {
+      clearTimeout(state.entranceTimer);
+      state.entranceTimer = null;
+    }
+
+    if (changed) {
+      clearScreenTransitions();
+
+      if (prevEl && !instant) {
+        const { cls, duration } = pickTransitionType(prev, screenId, direction);
+        prevEl.classList.remove('active');
+        prevEl.classList.add('leaving', 'anim-out', cls);
+        nextEl.classList.add('active', 'anim-in', cls);
+        // Force clean animation start from frame 0
+        void nextEl.offsetWidth;
+
+        state.transitionTimer = setTimeout(() => {
+          prevEl.classList.remove('leaving', 'anim-out', cls);
+          nextEl.classList.remove('anim-in', cls);
+          state.transitionTimer = null;
+        }, duration + 30);
+      } else {
+        prevEl?.classList.remove('active');
+        nextEl.classList.add('active');
+      }
+
       state.currentScreen = screenId;
       if (pushHistory) {
         state.history.push(screenId);
@@ -316,7 +372,7 @@
       stopWaveformLoop();
     }
 
-    // Trigger 0-to-target infographic animations when displaying chart screens!
+    // Trigger 0-to-target infographic animations immediately (zero flash of stale values)
     triggerScreenEntranceAnimation(screenId);
   }
 
@@ -324,9 +380,9 @@
     if (state.history.length > 1) {
       state.history.pop();
       const target = state.history[state.history.length - 1];
-      navigateTo(target, false);
+      navigateTo(target, false, { direction: 'back' });
     } else {
-      navigateTo('04', false);
+      navigateTo('04', false, { direction: 'back' });
     }
   }
 
@@ -1626,7 +1682,8 @@
 
       const goEl = e.target.closest('[data-go]');
       if (goEl) {
-        navigateTo(goEl.dataset.go);
+        const isBottomTab = Boolean(goEl.closest('.bottom-tab-bar'));
+        navigateTo(goEl.dataset.go, true, isBottomTab ? { instant: true } : {});
       }
     });
 
@@ -1704,27 +1761,42 @@
     let activeSearchInput = null;
     let kbLowercase = false;
 
+    let kbOpenTimer = null;
     const openVirtualKeyboard = (inputEl) => {
       if (!iosKeyboard) return;
+      if (kbOpenTimer) {
+        clearTimeout(kbOpenTimer);
+        kbOpenTimer = null;
+      }
       if (inputEl) activeSearchInput = inputEl;
       iosKeyboard.classList.add('open');
       iosKeyboard.setAttribute('aria-hidden', 'false');
     };
     const closeVirtualKeyboard = () => {
+      if (kbOpenTimer) {
+        clearTimeout(kbOpenTimer);
+        kbOpenTimer = null;
+      }
       if (!iosKeyboard) return;
       iosKeyboard.classList.remove('open');
       iosKeyboard.setAttribute('aria-hidden', 'true');
       activeSearchInput?.blur();
     };
 
-    // Screen 04 search bar -> navigate to Screen 06 & open keyboard
+    // Screen 04 search bar -> right-to-left slide to Screen 06, then keyboard slides smoothly up from bottom
     document.getElementById('searchBar04')?.addEventListener('click', (e) => {
       e.stopPropagation();
       navigateTo('06');
       const inp6 = document.getElementById('searchInput06');
       if (inp6) {
-        inp6.focus();
-        openVirtualKeyboard(inp6);
+        if (kbOpenTimer) clearTimeout(kbOpenTimer);
+        kbOpenTimer = setTimeout(() => {
+          kbOpenTimer = null;
+          if (state.currentScreen === '06') {
+            inp6.focus();
+            openVirtualKeyboard(inp6);
+          }
+        }, 380);
       }
     });
 
@@ -2128,14 +2200,15 @@
     startAmbientLoops();
 
     // Respect URL hash (e.g., #16 or #12) if provided, and respond to hash changes
-    const applyHashRoute = () => {
+    const applyHashRoute = (isInitial = false) => {
       const hash = window.location.hash.replace('#', '');
       if (hash && document.getElementById(`screen-${hash}`)) {
-        navigateTo(hash, false);
+        if (isInitial) state.history = [hash];
+        navigateTo(hash, !isInitial, { instant: isInitial, direction: 'auto' });
       }
     };
-    applyHashRoute();
-    window.addEventListener('hashchange', applyHashRoute);
+    applyHashRoute(true);
+    window.addEventListener('hashchange', () => applyHashRoute(false));
   }
 
   if (document.readyState === 'loading') {

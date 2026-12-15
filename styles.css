@@ -283,7 +283,7 @@ html, body {
   }
 }
 
-/* ---------- Screen Container & Transitions ---------- */
+/* ---------- Screen Container & Multi-Mode Page Transitions ---------- */
 .screen {
   position: absolute;
   inset: 0;
@@ -293,18 +293,351 @@ html, body {
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  transform: translateY(8px) scale(0.992);
-  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s;
   overflow: hidden;
+  z-index: 1;
 }
 
 .screen.active {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
   z-index: 2;
+}
+
+.screen.leaving {
+  opacity: 1;
+  pointer-events: none;
+  visibility: visible;
+  z-index: 2;
+}
+
+.screen.anim-in,
+.screen.anim-out {
+  will-change: transform, opacity, filter;
+}
+
+/* 1) Forward Push (iOS-style right slide-in + underlying parallax recess) */
+.screen.anim-in.trans-push {
+  z-index: 5;
+  box-shadow: -16px 0 40px rgba(4, 5, 18, 0.56);
+  animation: screenPushIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-push {
+  z-index: 3;
+  animation: screenPushOut 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2) Back Pop (top screen slides out right + underlying screen glides forward) */
+.screen.anim-in.trans-pop {
+  z-index: 3;
+  animation: screenPopIn 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-pop {
+  z-index: 5;
+  box-shadow: -16px 0 40px rgba(4, 5, 18, 0.56);
+  animation: screenPopOut 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2b) Full Vertical Slide Up / Down (Screen 04 Search -> Screen 06, and Back) */
+.screen.anim-in.trans-slide-up {
+  z-index: 5;
+  box-shadow: 0 -16px 40px rgba(4, 5, 18, 0.58);
+  animation: screenSlideUpIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-slide-up {
+  z-index: 3;
+  animation: screenSlideUpUnderOut 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-in.trans-slide-down {
+  z-index: 3;
+  animation: screenSlideDownUnderIn 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-slide-down {
+  z-index: 5;
+  box-shadow: 0 -16px 40px rgba(4, 5, 18, 0.58);
+  animation: screenSlideDownOut 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3) Immersive Modal Sheet Rise / Dismiss (Player, Mixer, Timer, Breathing, Monitoring) */
+.screen.anim-in.trans-modal-in {
+  z-index: 5;
+  box-shadow: 0 -18px 42px rgba(4, 5, 18, 0.54);
+  animation: screenModalIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-modal-in {
+  z-index: 3;
+  animation: screenModalUnderOut 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-in.trans-modal-out {
+  z-index: 3;
+  animation: screenModalUnderIn 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-modal-out {
+  z-index: 5;
+  box-shadow: 0 -18px 42px rgba(4, 5, 18, 0.54);
+  animation: screenModalOut 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4) Bottom Tab Cross-Glide (首页 / 助眠 / 报告 / 我的) */
+.screen.anim-in.trans-tab-next {
+  z-index: 4;
+  animation: screenTabNextIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-tab-next {
+  z-index: 3;
+  animation: screenTabNextOut 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-in.trans-tab-prev {
+  z-index: 4;
+  animation: screenTabPrevIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-tab-prev {
+  z-index: 3;
+  animation: screenTabPrevOut 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5) Dreamy Splash Cross-Bloom (01 启动页 -> 02 欢迎使用) */
+.screen.anim-in.trans-splash {
+  z-index: 4;
+  animation: screenSplashIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.anim-out.trans-splash {
+  z-index: 3;
+  animation: screenSplashOut 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes screenPushIn {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes screenPushOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translate3d(-24%, 0, 0) scale(0.955);
+    filter: brightness(0.7);
+  }
+}
+
+@keyframes screenPopIn {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(-24%, 0, 0) scale(0.955);
+    filter: brightness(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes screenPopOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.75;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes screenSlideUpIn {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes screenSlideUpUnderOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(0.955);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes screenSlideDownUnderIn {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.955);
+    filter: brightness(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes screenSlideDownOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes screenModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14%, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenModalUnderOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(0.945);
+    filter: brightness(0.68);
+  }
+}
+
+@keyframes screenModalUnderIn {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.945);
+    filter: brightness(0.68);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes screenModalOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 15%, 0) scale(0.96);
+  }
+}
+
+@keyframes screenTabNextIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenTabNextOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes screenTabPrevIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes screenTabPrevOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes screenSplashIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes screenSplashOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.anim-in,
+  .screen.anim-out {
+    animation-duration: 120ms !important;
+    animation-name: screenFadeReduced !important;
+  }
+  @keyframes screenFadeReduced {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
 }
 
 .screen.screen-13-bg {
@@ -2411,16 +2744,18 @@ html, body {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 -14px 36px rgba(4, 5, 18, 0.56);
   padding: 8px 5px 10px;
-  transform: translateY(104%);
-  opacity: 0;
+  transform: translate3d(0, 106%, 0);
+  visibility: hidden;
   pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 340ms;
 }
 
 .ios-keyboard.open {
-  transform: translateY(0);
-  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
   pointer-events: auto;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
 .kb-toolbar {
